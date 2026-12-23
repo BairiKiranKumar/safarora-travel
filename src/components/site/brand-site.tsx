@@ -74,10 +74,9 @@ function Site({ brand, images, cloud, basePath, initialSlug }: { brand: Brand; i
       setDetail((d) => (d ? { ...d, closing: true } : d));
       window.setTimeout(
         () => {
+          if (!restoreFocus) returnFocus.current = null;
           setDetail(null);
           setHeroReady(true);
-          if (restoreFocus && returnFocus.current?.isConnected) returnFocus.current.focus({ preventScroll: true });
-          returnFocus.current = null;
         },
         reduced ? 0 : FADE_MS,
       );
@@ -131,6 +130,13 @@ function Site({ brand, images, cloud, basePath, initialSlug }: { brand: Brand; i
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
   }, [flight, detail]);
+
+  /* Runs after <main> loses inert, which would otherwise block focus. */
+  useEffect(() => {
+    if (detailOpen || !returnFocus.current) return;
+    if (returnFocus.current.isConnected) returnFocus.current.focus({ preventScroll: true });
+    returnFocus.current = null;
+  }, [detailOpen]);
 
   useEffect(() => {
     if (detail && !detail.closing) detailRef.current?.focus({ preventScroll: true });

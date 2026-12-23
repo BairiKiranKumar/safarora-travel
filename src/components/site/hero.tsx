@@ -54,7 +54,8 @@ function Photo({ entry, priority, load }: { entry: ImageEntry; priority: boolean
         height={entry.large.height}
         alt=""
         fetchPriority={priority ? "high" : "auto"}
-        decoding={priority ? "sync" : "async"}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
         style={{ objectPosition: objectPosition(entry) }}
       />
     </picture>
@@ -119,9 +120,15 @@ export function Hero({
   useEffect(() => {
     const raf = requestAnimationFrame(() => setIntro("run"));
     const caption = setTimeout(() => setCaptionShown(true), 900);
-    const rest = setTimeout(() => setLoadRest(true), 1200);
+    let rest = 0;
+    const queueRest = () => {
+      rest = window.setTimeout(() => setLoadRest(true), 800);
+    };
+    if (document.readyState === "complete") queueRest();
+    else window.addEventListener("load", queueRest, { once: true });
     anim.current.liveSince = performance.now();
     return () => {
+      window.removeEventListener("load", queueRest);
       cancelAnimationFrame(raf);
       clearTimeout(caption);
       clearTimeout(rest);
@@ -311,6 +318,8 @@ export function Hero({
           <div className="hero__mist" ref={mistRef} aria-hidden />
         </div>
 
+        <link rel="preload" as="image" href={cloud.small.src} media="(max-width: 640px)" fetchPriority="high" />
+        <link rel="preload" as="image" href={cloud.large.src} media="(min-width: 641px)" fetchPriority="high" />
         <div className="hero__bank" ref={bankRef} aria-hidden style={{ "--cloud": `url(${cloud.large.src})`, "--cloud-sm": `url(${cloud.small.src})` } as CSSProperties}>
           <div className="hero__cloud hero__cloud--back" />
           <div className="hero__cloud hero__cloud--front" />
