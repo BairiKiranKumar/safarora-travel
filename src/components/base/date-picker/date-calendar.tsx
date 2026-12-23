@@ -1,6 +1,8 @@
 "use client";
 
-import { Calendar as AriaCalendar, RangeCalendar as AriaRangeCalendar } from "react-aria-components";
+import { useContext, useEffect } from "react";
+import { Calendar as AriaCalendar, RangeCalendar as AriaRangeCalendar, RangeCalendarStateContext } from "react-aria-components";
+import type { CalendarDate } from "@internationalized/date";
 import type {
   CalendarProps as AriaCalendarProps,
   DateValue,
@@ -51,13 +53,27 @@ export interface DateRangeCalendarProps<T extends DateValue>
   showToday?: boolean;
   /** Fill the container's width, the days spread evenly across it. Default false (326px a month). */
   fullWidth?: boolean;
+  /** Called with the first picked day of a range, before the second click, and with null once the range is complete. */
+  onAnchorChange?: (anchor: CalendarDate | null) => void;
   className?: string;
+}
+
+function AnchorWatcher({ onChange }: { onChange: (anchor: CalendarDate | null) => void }) {
+  const state = useContext(RangeCalendarStateContext);
+  const anchor = state?.anchorDate ?? null;
+  const key = anchor?.toString() ?? "";
+  useEffect(() => {
+    onChange(anchor);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the date object changes identity on every render
+  }, [key]);
+  return null;
 }
 
 export function DateRangeCalendar<T extends DateValue>({
   visibleMonths = 2,
   showToday = true,
   fullWidth = false,
+  onAnchorChange,
   className,
   ...props
 }: DateRangeCalendarProps<T>) {
@@ -67,6 +83,7 @@ export function DateRangeCalendar<T extends DateValue>({
       visibleDuration={{ months: visibleMonths }}
       className={cx(fullWidth ? "flex w-full outline-none" : "inline-flex outline-none", className)}
     >
+      {onAnchorChange ? <AnchorWatcher onChange={onAnchorChange} /> : null}
       <div className={cx("flex flex-wrap justify-center gap-2", fullWidth && "w-full")}>
         {visibleMonths === 2 ? (
           <>

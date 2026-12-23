@@ -1,0 +1,162 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { RiCalendarLine, RiWhatsappLine } from "@remixicon/react";
+import { Input } from "@/components/base/input/input";
+import { Textarea } from "@/components/base/textarea/textarea";
+import { objectPosition } from "@/content/image-types";
+import { shortDate } from "@/lib/format";
+import { useSite } from "./site-context";
+import { Stepper, TripCalendar } from "./trip-controls";
+
+type Errors = { name?: string; destination?: string };
+
+export function EnquiryForm({ prefillRef }: { prefillRef: React.RefObject<((destination: string) => void) | null> }) {
+  const { brand, images, search, setSearch, openEnquiry } = useSite();
+  const [name, setName] = useState("");
+  const [destination, setDestination] = useState("");
+  const [note, setNote] = useState("");
+  const [errors, setErrors] = useState<Errors>({});
+  const [calendarOpen, setCalendarOpen] = useState(false);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const destinationRef = useRef<HTMLInputElement>(null);
+  const calendarRef = useRef<HTMLDivElement>(null);
+  const datesButtonRef = useRef<HTMLButtonElement>(null);
+  const photo = images[brand.heroSlides[2].thumb];
+
+  useEffect(() => {
+    prefillRef.current = (value: string) => {
+      setDestination(value);
+      setErrors((e) => ({ ...e, destination: undefined }));
+    };
+    return () => {
+      prefillRef.current = null;
+    };
+  }, [prefillRef]);
+
+  useEffect(() => {
+    if (!calendarOpen) return;
+    const onDown = (e: PointerEvent) => {
+      if (!calendarRef.current?.contains(e.target as Node) && !datesButtonRef.current?.contains(e.target as Node)) setCalendarOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setCalendarOpen(false);
+        datesButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [calendarOpen]);
+
+  const leaving = search.range?.start ?? search.anchor;
+  const returning = search.range?.end;
+  const datesLabel = leaving ? `${shortDate(leaving)}${returning ? ` – ${shortDate(returning)}` : ""}` : "Choose dates";
+
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault();
+    const next: Errors = {};
+    if (!name.trim()) next.name = "Please tell us your name.";
+    if (!destination.trim()) next.destination = "Where would you like to go?";
+    setErrors(next);
+    if (next.name) return nameRef.current?.focus();
+    if (next.destination) return destinationRef.current?.focus();
+    openEnquiry({
+      name,
+      destination,
+      leaving: leaving?.toString(),
+      returning: returning?.toString(),
+      adults: search.adults,
+      children: search.children,
+      note,
+    });
+  };
+
+  return (
+    <section id="enquire" className="enquire" aria-labelledby="enquire-heading">
+      <div className="enquire__visual reveal">
+        <img src={photo.large.src} width={photo.large.width} height={photo.large.height} alt={photo.alt} loading="lazy" style={{ objectPosition: objectPosition(photo) }} />
+        <div className="enquire__visual-text">
+          <p className="eyebrow eyebrow--light">Plan a trip</p>
+          <p className="font-display text-[clamp(28px,3vw,42px)] leading-[1.05] text-white">Tell us where. We will plan the rest.</p>
+        </div>
+      </div>
+
+      <form className="enquire__form reveal" onSubmit={submit} noValidate aria-labelledby="enquire-heading">
+        <h2 id="enquire-heading" className="font-display text-[clamp(26px,2.45vw,36px)] leading-tight">
+          Send an enquiry
+        </h2>
+        <p className="text-[14.5px] text-(--color-ink-muted)">
+          Your message opens as a WhatsApp preview for {brand.name}. Nothing you type is stored.
+        </p>
+
+        <Input
+          ref={nameRef}
+          label="Your name"
+          isRequired
+          value={name}
+          onChange={(v) => {
+            setName(v);
+            if (errors.name) setErrors((e) => ({ ...e, name: undefined }));
+          }}
+          isInvalid={!!errors.name}
+          errorMessage={errors.name}
+          validationBehavior="aria"
+          autoComplete="name"
+        />
+        <Input
+          ref={destinationRef}
+          label="Destination"
+          isRequired
+          value={destination}
+          onChange={(v) => {
+            setDestination(v);
+            if (errors.destination) setErrors((e) => ({ ...e, destination: undefined }));
+          }}
+          isInvalid={!!errors.destination}
+          errorMessage={errors.destination}
+          validationBehavior="aria"
+          hint={`For example ${brand.packages[0].place} or ${brand.packages[1].place}`}
+        />
+
+        <div className="enquire__row">
+          <div className="enquire__dates">
+            <span className="enquire__label" id="enquire-dates-label">
+              Dates
+            </span>
+            <button
+              ref={datesButtonRef}
+              type="button"
+              className="enquire__date-button"
+              aria-labelledby="enquire-dates-label enquire-dates-value"
+              aria-expanded={calendarOpen}
+              onClick={() => setCalendarOpen((o) => !o)}
+            >
+              <RiCalendarLine className="size-4" aria-hidden />
+              <span id="enquire-dates-value">{datesLabel}</span>
+            </button>
+            {calendarOpen ? (
+              <div ref={calendarRef} className="enquire__calendar" role="dialog" aria-label="Choose travel dates">
+                <TripCalendar autoFocus onComplete={() => setCalendarOpen(false)} />
+              </div>
+            ) : null}
+          </div>
+          <div className="enquire__travellers">
+            <Stepper label="Adults" value={search.adults} min={1} max={20} onChange={(adults) => setSearch({ adults, travellersSet: true })} />
+            <Stepper label="Children" value={search.children} min={0} max={10} onChange={(children) => setSearch({ children, travellersSet: true })} />
+          </div>
+        </div>
+
+        <Textarea label="Note (optional)" value={note} onChange={setNote} placeholder="Food preferences, a birthday, anything we should know" />
+
+        <button type="submit" className="site-pill-button enquire__submit">
+          <RiWhatsappLine className="size-5" aria-hidden /> Preview WhatsApp message
+        </button>
+      </form>
+    </section>
+  );
+}

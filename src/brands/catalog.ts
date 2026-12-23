@@ -10,6 +10,7 @@ export const catalog = {
   thailand: pkg({
     slug: "thailand-island-escape",
     title: "Thailand Island Escape",
+    place: "Thailand",
     destination: "Phuket and Krabi",
     type: "international",
     days: 6,
@@ -34,6 +35,7 @@ export const catalog = {
   kashmir: pkg({
     slug: "kashmir-valley-retreat",
     title: "Kashmir Valley Retreat",
+    place: "Kashmir",
     destination: "Srinagar, Gulmarg, Pahalgam",
     type: "domestic",
     days: 6,
@@ -58,6 +60,7 @@ export const catalog = {
   bali: pkg({
     slug: "bali-highlands-and-beaches",
     title: "Bali Highlands and Beaches",
+    place: "Bali",
     destination: "Ubud and Seminyak",
     type: "honeymoon",
     days: 7,
@@ -83,6 +86,7 @@ export const catalog = {
   kerala: pkg({
     slug: "kerala-hills-and-backwaters",
     title: "Kerala Hills and Backwaters",
+    place: "Kerala",
     destination: "Munnar and Alleppey",
     type: "domestic",
     days: 5,
@@ -106,6 +110,7 @@ export const catalog = {
   dubai: pkg({
     slug: "dubai-city-and-desert",
     title: "Dubai City and Desert",
+    place: "Dubai",
     destination: "Dubai",
     type: "international",
     days: 5,
@@ -129,6 +134,7 @@ export const catalog = {
   manali: pkg({
     slug: "manali-snow-and-solang",
     title: "Manali Snow and Solang",
+    place: "Manali",
     destination: "Manali, Himachal",
     type: "domestic",
     days: 6,
@@ -153,6 +159,7 @@ export const catalog = {
   goa: pkg({
     slug: "goa-beach-break",
     title: "Goa Beach Break",
+    place: "Goa",
     destination: "North and South Goa",
     type: "domestic",
     days: 4,
@@ -175,6 +182,7 @@ export const catalog = {
   rajasthan: pkg({
     slug: "rajasthan-royal-circuit",
     title: "Rajasthan Royal Circuit",
+    place: "Rajasthan",
     destination: "Jaipur and Udaipur",
     type: "domestic",
     days: 7,
@@ -200,6 +208,7 @@ export const catalog = {
   turkey: pkg({
     slug: "turkey-istanbul-cappadocia",
     title: "Istanbul and Cappadocia",
+    place: "Turkey",
     destination: "Istanbul and Cappadocia",
     type: "honeymoon",
     days: 8,
@@ -226,6 +235,7 @@ export const catalog = {
   switzerland: pkg({
     slug: "switzerland-alpine-holiday",
     title: "Switzerland Alpine Holiday",
+    place: "Switzerland",
     destination: "Lucerne and Interlaken",
     type: "honeymoon",
     days: 7,
@@ -251,6 +261,7 @@ export const catalog = {
   singapore: pkg({
     slug: "malaysia-and-singapore",
     title: "Malaysia and Singapore",
+    place: "Malaysia and Singapore",
     destination: "Kuala Lumpur and Singapore",
     type: "group",
     days: 7,
@@ -276,6 +287,7 @@ export const catalog = {
   cruise: pkg({
     slug: "singapore-penang-cruise",
     title: "Singapore and Penang Cruise",
+    place: "Cruise",
     destination: "Singapore to Penang",
     type: "cruise",
     days: 5,
@@ -299,6 +311,7 @@ export const catalog = {
   maldives: pkg({
     slug: "maldives-island-resort",
     title: "Maldives Island Resort",
+    place: "Maldives",
     destination: "North Malé Atoll",
     type: "honeymoon",
     days: 5,
@@ -322,6 +335,7 @@ export const catalog = {
   andaman: pkg({
     slug: "andaman-island-hopping",
     title: "Andaman Island Hopping",
+    place: "Andaman",
     destination: "Port Blair and Havelock",
     type: "domestic",
     days: 6,
@@ -346,6 +360,7 @@ export const catalog = {
   ladakh: pkg({
     slug: "ladakh-high-passes",
     title: "Ladakh High Passes",
+    place: "Ladakh",
     destination: "Leh, Nubra, Pangong",
     type: "domestic",
     days: 7,
@@ -371,6 +386,7 @@ export const catalog = {
   coorg: pkg({
     slug: "coorg-team-offsite",
     title: "Coorg Team Offsite",
+    place: "Coorg",
     destination: "Coorg, Karnataka",
     type: "corporate",
     days: 3,
@@ -392,6 +408,7 @@ export const catalog = {
   ootyGroup: pkg({
     slug: "ooty-mysore-group-tour",
     title: "Ooty and Mysore Group Tour",
+    place: "Ooty and Mysore",
     destination: "Mysore and Ooty",
     type: "group",
     days: 5,
@@ -415,6 +432,7 @@ export const catalog = {
   varanasi: pkg({
     slug: "varanasi-ayodhya-pilgrimage",
     title: "Varanasi and Ayodhya Pilgrimage",
+    place: "Varanasi",
     destination: "Varanasi, Ayodhya, Prayagraj",
     type: "pilgrimage",
     days: 5,
@@ -438,6 +456,7 @@ export const catalog = {
   tirumala: pkg({
     slug: "tirumala-srikalahasti-yatra",
     title: "Tirumala and Srikalahasti Yatra",
+    place: "Tirupati",
     destination: "Tirupati, Andhra Pradesh",
     type: "pilgrimage",
     days: 3,
@@ -459,6 +478,7 @@ export const catalog = {
   amritsar: pkg({
     slug: "amritsar-golden-temple-tour",
     title: "Amritsar Golden Temple Tour",
+    place: "Amritsar",
     destination: "Amritsar, Punjab",
     type: "pilgrimage",
     days: 4,
@@ -481,6 +501,7 @@ export const catalog = {
   goaOffsite: pkg({
     slug: "goa-company-offsite",
     title: "Goa Company Offsite",
+    place: "Goa",
     destination: "North Goa",
     type: "corporate",
     days: 4,
@@ -503,6 +524,7 @@ export const catalog = {
   rishikesh: pkg({
     slug: "haridwar-rishikesh-group-yatra",
     title: "Haridwar and Rishikesh Group Yatra",
+    place: "Rishikesh",
     destination: "Haridwar and Rishikesh",
     type: "group",
     days: 5,

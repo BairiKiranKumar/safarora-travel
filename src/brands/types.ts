@@ -8,6 +8,8 @@ export type ItineraryDay = { day: number; title: string; detail: string };
 export type TravelPackage = {
   slug: string;
   title: string;
+  /** Name used by the destination search, e.g. "Thailand". */
+  place: string;
   /** Short place label shown under the card title, e.g. "Phuket and Krabi". */
   destination: string;
   type: PackageType;
