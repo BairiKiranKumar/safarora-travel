@@ -1416,6 +1416,13 @@ html.has-custom-cursor [contenteditable="true"] {
   gap: clamp(28px, 4vw, 64px);
   margin-top: 22px;
 }
+@media (min-width: 1001px) {
+  .detail__left {
+    position: sticky;
+    top: 94px;
+    align-self: start;
+  }
+}
 .detail__main {
   position: relative;
   overflow: hidden;
