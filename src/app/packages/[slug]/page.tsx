@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { demoBrand, imagesFor } from "@/brands";
+import { brandMetadata, demoBrand, imagesFor } from "@/brands";
 import { BrandSite } from "@/components/site/brand-site";
 import { cloud } from "@/content/images";
 
@@ -12,8 +12,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/packages/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const pkg = demoBrand.packages.find((p) => p.slug === slug);
-  return pkg ? { title: `${pkg.title} | ${demoBrand.name}`, description: pkg.summary } : {};
+  return brandMetadata(demoBrand, demoBrand.packages.find((p) => p.slug === slug));
 }
 
 export default async function PackagePage({ params }: PageProps<"/packages/[slug]">) {
