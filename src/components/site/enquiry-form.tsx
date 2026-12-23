@@ -22,7 +22,7 @@ export function EnquiryForm({ prefillRef }: { prefillRef: React.RefObject<((dest
   const destinationRef = useRef<HTMLInputElement>(null);
   const calendarRef = useRef<HTMLDivElement>(null);
   const datesButtonRef = useRef<HTMLButtonElement>(null);
-  const photo = images[brand.heroSlides[2].thumb];
+  const photo = images[brand.heroSlides[1].image];
 
   useEffect(() => {
     prefillRef.current = (value: string) => {
@@ -79,7 +79,7 @@ export function EnquiryForm({ prefillRef }: { prefillRef: React.RefObject<((dest
   return (
     <section id="enquire" className="enquire" aria-labelledby="enquire-heading">
       <div className="enquire__visual reveal">
-        <img src={photo.large.src} width={photo.large.width} height={photo.large.height} alt={photo.alt} loading="lazy" style={{ objectPosition: objectPosition(photo) }} />
+        <img src={photo.small.src} width={photo.small.width} height={photo.small.height} alt={photo.alt} loading="lazy" style={{ objectPosition: objectPosition(photo) }} />
         <div className="enquire__visual-text">
           <p className="eyebrow eyebrow--light">Plan a trip</p>
           <p className="font-display text-[clamp(28px,3vw,42px)] leading-[1.05] text-white">Tell us where. We will plan the rest.</p>
