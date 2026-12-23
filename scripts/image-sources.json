@@ -1,0 +1,1055 @@
+[
+  {
+    "key": "hyderabad-hero",
+    "kind": "hero",
+    "pexelsId": "4456676",
+    "alt": "Golden sunset over the Hyderabad skyline with birds in flight",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Sharath G.",
+    "authorUrl": "https://www.pexels.com/@dropshado/",
+    "sourceUrl": "https://www.pexels.com/photo/the-golden-sunset-over-city-buildings-4456676/"
+  },
+  {
+    "key": "hyderabad-thumb",
+    "kind": "thumb",
+    "pexelsId": "5491756",
+    "alt": "Charminar lit up at twilight in Hyderabad",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Saji Kamalasanan",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/low-angle-view-of-charminar-minaret-in-india-5491756/"
+  },
+  {
+    "key": "thailand-hero",
+    "kind": "hero",
+    "pexelsId": "8213820",
+    "alt": "Longtail boats on a Krabi beach under a golden sunset",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Nextvoyage",
+    "authorUrl": "https://www.pexels.com/@nextvoyage/",
+    "sourceUrl": "https://www.pexels.com/photo/photo-of-boats-on-the-shore-during-sunset-8213820/"
+  },
+  {
+    "key": "thailand-1",
+    "kind": "photo",
+    "pexelsId": "33053823",
+    "alt": "Aerial view of the Phi Phi Islands and their turquoise bays",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Joonseok Park",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/stunning-aerial-view-of-phi-phi-islands-thailand-33053823/"
+  },
+  {
+    "key": "thailand-2",
+    "kind": "photo",
+    "pexelsId": "1154193",
+    "alt": "Limestone cliffs and palm trees in Krabi at sunset",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Nextvoyage",
+    "authorUrl": "https://www.pexels.com/@nextvoyage/",
+    "sourceUrl": "https://www.pexels.com/photo/grey-stone-mountain-1154193/"
+  },
+  {
+    "key": "thailand-3",
+    "kind": "photo",
+    "pexelsId": "17746130",
+    "alt": "Wat Arun beside the Chao Phraya River in Bangkok at sunset",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Olivier Darny",
+    "authorUrl": "https://www.pexels.com/@o-darny/",
+    "sourceUrl": "https://www.pexels.com/photo/wat-arun-temple-in-bangkok-17746130/"
+  },
+  {
+    "key": "thailand-4",
+    "kind": "photo",
+    "pexelsId": "35134641",
+    "alt": "Maya Bay with limestone cliffs and clear water",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Sudipta Picon",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/stunning-maya-bay-beach-landscape-with-limestone-cliffs-35134641/"
+  },
+  {
+    "key": "kashmir-hero",
+    "kind": "hero",
+    "pexelsId": "6730641",
+    "alt": "Calm lake reflecting snow-dusted mountains in Kashmir",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Faraz Sufi",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/a-lake-near-mountain-under-blue-sky-6730641/"
+  },
+  {
+    "key": "kashmir-1",
+    "kind": "photo",
+    "pexelsId": "25786566",
+    "alt": "Shikaras on Dal Lake below snowcapped mountains in Srinagar",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Amjed wani",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/boats-crossing-the-dal-lake-with-view-of-snowcapped-mountains-in-the-background-25786566/"
+  },
+  {
+    "key": "kashmir-2",
+    "kind": "photo",
+    "pexelsId": "30750204",
+    "alt": "Snow-covered slopes and pine forest in Gulmarg",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Iqbal farooz",
+    "authorUrl": "https://www.pexels.com/@wanderinglenses/",
+    "sourceUrl": "https://www.pexels.com/photo/snowy-mountain-view-in-gulmarg-kashmir-30750204/"
+  },
+  {
+    "key": "kashmir-3",
+    "kind": "photo",
+    "pexelsId": "24513297",
+    "alt": "Green Gulmarg meadow below snowcapped peaks",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Imad Clicks",
+    "authorUrl": "https://www.pexels.com/@imadclicks/",
+    "sourceUrl": "https://www.pexels.com/photo/green-valley-at-the-foot-of-snowcapped-mountains-24513297/"
+  },
+  {
+    "key": "kashmir-4",
+    "kind": "photo",
+    "pexelsId": "24601787",
+    "alt": "Pir Panjal range in snow above Dal Lake",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Haziq Farooqi",
+    "authorUrl": "https://www.pexels.com/@Haziqfarooqi/",
+    "sourceUrl": "https://www.pexels.com/photo/dal-lake-surrounded-by-pir-panjal-mountains-in-snow-24601787/"
+  },
+  {
+    "key": "bali-1",
+    "kind": "photo",
+    "pexelsId": "35823226",
+    "alt": "Ulun Danu Beratan temple on Lake Bratan in Bali",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Jeffry Surianto",
+    "authorUrl": "https://www.pexels.com/@Andromeda99/",
+    "sourceUrl": "https://www.pexels.com/photo/serene-ulun-danu-beratan-temple-on-lake-35823226/"
+  },
+  {
+    "key": "bali-2",
+    "kind": "photo",
+    "pexelsId": "27306497",
+    "alt": "Rice terraces framed by palm trees in Ubud, Bali",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Leon Bastian",
+    "authorUrl": "https://www.pexels.com/@leonbastian/",
+    "sourceUrl": "https://www.pexels.com/photo/rice-terrace-ubud-27306497/"
+  },
+  {
+    "key": "bali-3",
+    "kind": "photo",
+    "pexelsId": "40388837",
+    "alt": "Tanah Lot temple silhouetted at sunset in Bali",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Veronika Andrews",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/sunset-at-tanah-lot-temple-in-bali-40388837/"
+  },
+  {
+    "key": "bali-4",
+    "kind": "photo",
+    "pexelsId": "36810327",
+    "alt": "Aerial view of terraced rice fields in Bali",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Tom Fisk",
+    "authorUrl": "https://www.pexels.com/@tomfisk/",
+    "sourceUrl": "https://www.pexels.com/photo/stunning-aerial-view-of-bali-s-terraced-rice-fields-36810327/"
+  },
+  {
+    "key": "kerala-1",
+    "kind": "photo",
+    "pexelsId": "13044389",
+    "alt": "Sunset over palm-lined backwaters in Alappuzha, Kerala",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Yoann Lechaux",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/houses-by-the-river-13044389/"
+  },
+  {
+    "key": "kerala-2",
+    "kind": "photo",
+    "pexelsId": "40387748",
+    "alt": "Tea plantations across the rolling hills of Munnar",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Raneesh Cheruppeth",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/lush-green-tea-plantations-in-munnar-india-40387748/"
+  },
+  {
+    "key": "kerala-3",
+    "kind": "photo",
+    "pexelsId": "36647370",
+    "alt": "Houseboat among water lilies on the Kerala backwaters",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Mohit Khare",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/traditional-houseboat-on-kerala-backwaters-with-water-lilies-36647370/"
+  },
+  {
+    "key": "dubai-1",
+    "kind": "photo",
+    "pexelsId": "19709725",
+    "alt": "Dubai skyline and Burj Khalifa at sunset with a dhow on the water",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Danish Sohail",
+    "authorUrl": "https://www.pexels.com/@danioye/",
+    "sourceUrl": "https://www.pexels.com/photo/vessel-sailing-on-dubai-coast-at-sunset-19709725/"
+  },
+  {
+    "key": "dubai-2",
+    "kind": "photo",
+    "pexelsId": "28448971",
+    "alt": "Sun setting over the sand dunes of the Dubai desert",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Sergey Guk",
+    "authorUrl": "https://www.pexels.com/@GSN-TRAVEL/",
+    "sourceUrl": "https://www.pexels.com/photo/captivating-dubai-desert-sunset-landscape-28448971/"
+  },
+  {
+    "key": "dubai-3",
+    "kind": "photo",
+    "pexelsId": "36813102",
+    "alt": "Dubai skyline silhouetted against an orange sunset",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Vitaly Gariev",
+    "authorUrl": "https://www.pexels.com/@silverkblack/",
+    "sourceUrl": "https://www.pexels.com/photo/stunning-dubai-skyline-silhouette-at-sunset-36813102/"
+  },
+  {
+    "key": "manali-hero",
+    "kind": "hero",
+    "pexelsId": "32464426",
+    "alt": "Manali town below Himalayan peaks lit by the evening sun",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "RAHUL KUJUR",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/sunlit-himalayan-mountains-overlooking-manali-town-32464426/"
+  },
+  {
+    "key": "manali-1",
+    "kind": "photo",
+    "pexelsId": "8020071",
+    "alt": "Snowcapped Himalayas and autumn trees near Manali",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Sanket Barik",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/scenic-view-of-himalayan-mountains-8020071/"
+  },
+  {
+    "key": "manali-2",
+    "kind": "photo",
+    "pexelsId": "10635167",
+    "alt": "Himalayan peaks glowing at sunset in Himachal Pradesh",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Shantum Singh",
+    "authorUrl": "https://www.pexels.com/@shantumsingh/",
+    "sourceUrl": "https://www.pexels.com/photo/photo-of-a-rocky-mountain-10635167/"
+  },
+  {
+    "key": "manali-3",
+    "kind": "photo",
+    "pexelsId": "12366139",
+    "alt": "Tents in a green Himalayan valley near Manali",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Ian Samuel J",
+    "authorUrl": "https://www.pexels.com/@iansamuelj/",
+    "sourceUrl": "https://www.pexels.com/photo/camp-of-hikers-in-valley-12366139/"
+  },
+  {
+    "key": "goa-hero",
+    "kind": "hero",
+    "pexelsId": "8037061",
+    "alt": "Palm trees silhouetted against a sunset over a Goa beach",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "meleesten",
+    "authorUrl": "https://www.pexels.com/@meleesten/",
+    "sourceUrl": "https://www.pexels.com/photo/view-of-beach-with-palm-trees-at-sunset-8037061/"
+  },
+  {
+    "key": "goa-1",
+    "kind": "photo",
+    "pexelsId": "28550376",
+    "alt": "Aerial view of Chapora Beach in Goa",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Mohit Hambiria",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/scenic-aerial-view-of-chapora-beach-in-goa-india-28550376/"
+  },
+  {
+    "key": "goa-2",
+    "kind": "photo",
+    "pexelsId": "28518929",
+    "alt": "Sunset over the Arabian Sea at Chapora Beach, Goa",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Mohit Hambiria",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/serene-sunset-over-chapora-beach-india-28518929/"
+  },
+  {
+    "key": "goa-3",
+    "kind": "photo",
+    "pexelsId": "32262467",
+    "alt": "Aerial view of a quiet Goan beach lined with palm trees",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "urtimud.89",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/scenic-aerial-view-of-idyllic-goan-beach-32262467/"
+  },
+  {
+    "key": "rajasthan-1",
+    "kind": "photo",
+    "pexelsId": "35266297",
+    "alt": "Lake Palace on Lake Pichola in Udaipur at sunset",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Hemant Singh Chauhan",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/scenic-view-of-lake-palace-at-sunset-in-india-35266297/"
+  },
+  {
+    "key": "rajasthan-2",
+    "kind": "photo",
+    "pexelsId": "784885",
+    "alt": "Pink sandstone facade of Hawa Mahal in Jaipur",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Mrudula Thakur",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/brown-concrete-structure-784885/"
+  },
+  {
+    "key": "rajasthan-3",
+    "kind": "photo",
+    "pexelsId": "15774210",
+    "alt": "Mehrangarh Fort above Jodhpur at sunset",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Abhinav Tripathi",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/ancient-museum-on-a-hill-in-india-15774210/"
+  },
+  {
+    "key": "turkey-hero",
+    "kind": "hero",
+    "pexelsId": "30370450",
+    "alt": "Hot air balloons over Cappadocia at dawn",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Sena",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/vibrant-hot-air-balloons-over-cappadocia-landscape-30370450/"
+  },
+  {
+    "key": "turkey-1",
+    "kind": "photo",
+    "pexelsId": "6173322",
+    "alt": "Hot air balloons above the rock valleys of Cappadocia",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Julia Volk",
+    "authorUrl": "https://www.pexels.com/@julia-volk/",
+    "sourceUrl": "https://www.pexels.com/photo/flying-hot-air-balloons-in-the-sky-6173322/"
+  },
+  {
+    "key": "turkey-2",
+    "kind": "photo",
+    "pexelsId": "38220555",
+    "alt": "Sunset over the rock formations of Cappadocia",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Yasin Onuş",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/stunning-sunset-over-cappadocia-s-unique-rock-formations-38220555/"
+  },
+  {
+    "key": "turkey-3",
+    "kind": "photo",
+    "pexelsId": "33337300",
+    "alt": "Galata Tower above the Istanbul waterfront",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Merve Erten",
+    "authorUrl": "https://www.pexels.com/@merwerten/",
+    "sourceUrl": "https://www.pexels.com/photo/scenic-view-of-istanbul-with-galata-tower-33337300/"
+  },
+  {
+    "key": "turkey-4",
+    "kind": "photo",
+    "pexelsId": "38410461",
+    "alt": "Maiden's Tower in the Bosphorus at sunset, Istanbul",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Muhammed Mahsum Tunç",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/iconic-maiden-s-tower-at-sunset-in-istanbul-38410461/"
+  },
+  {
+    "key": "switzerland-hero",
+    "kind": "hero",
+    "pexelsId": "40133180",
+    "alt": "Swiss Alps above a lake under a colourful sunset",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Paolo Bici",
+    "authorUrl": "https://www.pexels.com/@paolobici/",
+    "sourceUrl": "https://www.pexels.com/photo/stunning-view-of-swiss-alps-at-sunset-40133180/"
+  },
+  {
+    "key": "switzerland-1",
+    "kind": "photo",
+    "pexelsId": "38367964",
+    "alt": "Snowcapped Jungfrau peaks above green alpine meadows",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Jean-Paul Wettstein",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/snow-capped-jungfrau-mountains-in-swiss-alps-38367964/"
+  },
+  {
+    "key": "switzerland-2",
+    "kind": "photo",
+    "pexelsId": "39415961",
+    "alt": "Chapel Bridge and Mount Pilatus at dusk in Lucerne",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Tushar Mahajan",
+    "authorUrl": "https://www.pexels.com/@route2tushar/",
+    "sourceUrl": "https://www.pexels.com/photo/scenic-view-of-chapel-bridge-and-mount-pilatus-lucerne-39415961/"
+  },
+  {
+    "key": "switzerland-3",
+    "kind": "photo",
+    "pexelsId": "35282283",
+    "alt": "Aerial view of Lake Thun surrounded by the Swiss Alps",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Jean-Paul Wettstein",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/aerial-view-of-lake-thun-and-swiss-alps-35282283/"
+  },
+  {
+    "key": "switzerland-4",
+    "kind": "photo",
+    "pexelsId": "32514343",
+    "alt": "Mountain village below limestone cliffs in the Swiss Alps",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Jean-Paul Wettstein",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/scenic-mountain-village-in-swiss-alps-32514343/"
+  },
+  {
+    "key": "singapore-hero",
+    "kind": "hero",
+    "pexelsId": "15480459",
+    "alt": "Marina Bay Sands reflected in the bay at sunset, Singapore",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Cyrill",
+    "authorUrl": "https://www.pexels.com/@realcereal/",
+    "sourceUrl": "https://www.pexels.com/photo/illuminated-modern-city-buildings-at-water-15480459/"
+  },
+  {
+    "key": "singapore-1",
+    "kind": "photo",
+    "pexelsId": "15480458",
+    "alt": "Marina Bay Sands and the Singapore Flyer at dusk",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Cyrill",
+    "authorUrl": "https://www.pexels.com/@realcereal/",
+    "sourceUrl": "https://www.pexels.com/photo/clouds-over-city-in-evening-15480458/"
+  },
+  {
+    "key": "singapore-2",
+    "kind": "photo",
+    "pexelsId": "8176859",
+    "alt": "Marina Bay Sands and Gardens by the Bay in Singapore",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Eli Mirasol",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/view-of-the-marina-bay-sands-in-singapore-8176859/"
+  },
+  {
+    "key": "singapore-3",
+    "kind": "photo",
+    "pexelsId": "38521786",
+    "alt": "Kuala Lumpur skyline above the river at sunset",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Mytho Digital",
+    "authorUrl": "https://www.pexels.com/@mytho/",
+    "sourceUrl": "https://www.pexels.com/photo/kuala-lumpur-skyline-at-sunset-with-river-view-38521786/"
+  },
+  {
+    "key": "singapore-4",
+    "kind": "photo",
+    "pexelsId": "4239544",
+    "alt": "Petronas Twin Towers reflected in an infinity pool at sunset",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "alleksana",
+    "authorUrl": "https://www.pexels.com/@alleksana/",
+    "sourceUrl": "https://www.pexels.com/photo/the-famous-petronas-twin-towers-in-malaysia-4239544/"
+  },
+  {
+    "key": "cruise-1",
+    "kind": "photo",
+    "pexelsId": "11126885",
+    "alt": "Cruise ship sailing out of harbour under a clear sky",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Jeffry Surianto",
+    "authorUrl": "https://www.pexels.com/@Andromeda99/",
+    "sourceUrl": "https://www.pexels.com/photo/cruise-ship-on-the-sea-11126885/"
+  },
+  {
+    "key": "cruise-2",
+    "kind": "photo",
+    "pexelsId": "15480456",
+    "alt": "Marina Bay in Singapore at twilight",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Cyrill",
+    "authorUrl": "https://www.pexels.com/@realcereal/",
+    "sourceUrl": "https://www.pexels.com/photo/illuminate-city-in-evening-15480456/"
+  },
+  {
+    "key": "cruise-3",
+    "kind": "photo",
+    "pexelsId": "12793391",
+    "alt": "Cruise ship and a tour boat at sea near a coastal city",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Gülüzar İlgin",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/a-ferry-boat-sailing-near-cruise-ship-on-the-sea-12793391/"
+  },
+  {
+    "key": "maldives-1",
+    "kind": "photo",
+    "pexelsId": "9149408",
+    "alt": "Overwater villas on a turquoise lagoon in the Maldives",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Asad Photo Maldives",
+    "authorUrl": "https://www.pexels.com/@asadphoto/",
+    "sourceUrl": "https://www.pexels.com/photo/white-and-blue-wooden-house-on-sea-9149408/"
+  },
+  {
+    "key": "maldives-2",
+    "kind": "photo",
+    "pexelsId": "2548565",
+    "alt": "Wooden deck by the sea at sunset in the Maldives",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Asad Photo Maldives",
+    "authorUrl": "https://www.pexels.com/@asadphoto/",
+    "sourceUrl": "https://www.pexels.com/photo/grey-dock-2548565/"
+  },
+  {
+    "key": "maldives-3",
+    "kind": "photo",
+    "pexelsId": "8356055",
+    "alt": "Aerial view of a reef-ringed island in the Maldives",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Mikhail Nilov",
+    "authorUrl": "https://www.pexels.com/@Mikhail-Nilov/",
+    "sourceUrl": "https://www.pexels.com/photo/aerial-view-of-an-island-8356055/"
+  },
+  {
+    "key": "andaman-1",
+    "kind": "photo",
+    "pexelsId": "37949154",
+    "alt": "Aerial view of Jolly Buoy Island in the Andaman Islands",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Nabil Naidu",
+    "authorUrl": "https://www.pexels.com/@nabilnaidu/",
+    "sourceUrl": "https://www.pexels.com/photo/aerial-view-of-pristine-jolly-buoy-island-37949154/"
+  },
+  {
+    "key": "andaman-2",
+    "kind": "photo",
+    "pexelsId": "7954230",
+    "alt": "Forested headland by clear blue water in the Andaman Islands",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Badeeu Zaman",
+    "authorUrl": "https://www.pexels.com/@zamgraphy/",
+    "sourceUrl": "https://www.pexels.com/photo/forest-on-hill-by-sea-7954230/"
+  },
+  {
+    "key": "andaman-3",
+    "kind": "photo",
+    "pexelsId": "37943870",
+    "alt": "Aerial view of the sandbar at Cinque Island, Andaman",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Nabil Naidu",
+    "authorUrl": "https://www.pexels.com/@nabilnaidu/",
+    "sourceUrl": "https://www.pexels.com/photo/aerial-view-of-cinque-island-s-stunning-seascape-37943870/"
+  },
+  {
+    "key": "ladakh-1",
+    "kind": "photo",
+    "pexelsId": "39850118",
+    "alt": "Pangong Lake below snowcapped mountains in Ladakh",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Saakshi Yadav",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/scenic-pangong-lake-surrounded-by-mountains-39850118/"
+  },
+  {
+    "key": "ladakh-2",
+    "kind": "photo",
+    "pexelsId": "6650468",
+    "alt": "Traditional buildings in Leh with mountains behind",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "shalender kumar",
+    "authorUrl": "https://www.pexels.com/@ShalenderKumar/",
+    "sourceUrl": "https://www.pexels.com/photo/an-ongoing-construction-of-buildings-near-the-mountains-6650468/"
+  },
+  {
+    "key": "ladakh-3",
+    "kind": "photo",
+    "pexelsId": "17033841",
+    "alt": "Rugged Ladakh mountains under a wide cloudy sky",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Janam Parikh",
+    "authorUrl": "https://www.pexels.com/@janamparikh/",
+    "sourceUrl": "https://www.pexels.com/photo/landscape-of-rocky-mountains-17033841/"
+  },
+  {
+    "key": "coorg-hero",
+    "kind": "hero",
+    "pexelsId": "35710118",
+    "alt": "Rolling green hills under dramatic clouds in Madikeri, Coorg",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Ankittt Bhattacharjee",
+    "authorUrl": "https://www.pexels.com/@logalongwithme/",
+    "sourceUrl": "https://www.pexels.com/photo/lush-green-hills-in-madikeri-karnataka-35710118/"
+  },
+  {
+    "key": "coorg-1",
+    "kind": "photo",
+    "pexelsId": "33543131",
+    "alt": "Grassy hills and forest in Madikeri, Coorg",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Ankittt Bhattacharjee",
+    "authorUrl": "https://www.pexels.com/@logalongwithme/",
+    "sourceUrl": "https://www.pexels.com/photo/lush-green-hills-in-madikeri-karnataka-india-33543131/"
+  },
+  {
+    "key": "coorg-2",
+    "kind": "photo",
+    "pexelsId": "36523844",
+    "alt": "Abbey Falls in Madikeri, Coorg",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Ankittt Bhattacharjee",
+    "authorUrl": "https://www.pexels.com/@logalongwithme/",
+    "sourceUrl": "https://www.pexels.com/photo/majestic-abbey-falls-in-madikeri-india-36523844/"
+  },
+  {
+    "key": "coorg-3",
+    "kind": "photo",
+    "pexelsId": "7125409",
+    "alt": "Ripe red coffee berries on a branch",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Michael Burrows",
+    "authorUrl": "https://www.pexels.com/@michael-burrows/",
+    "sourceUrl": "https://www.pexels.com/photo/red-coffee-berries-growing-on-tree-branch-7125409/"
+  },
+  {
+    "key": "ooty-1",
+    "kind": "photo",
+    "pexelsId": "21363801",
+    "alt": "Ooty town spread across green hills in evening light",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Ambareesh Sridhar Photography",
+    "authorUrl": "https://www.pexels.com/@kichu98/",
+    "sourceUrl": "https://www.pexels.com/photo/view-of-a-town-at-sunset-21363801/"
+  },
+  {
+    "key": "ooty-2",
+    "kind": "photo",
+    "pexelsId": "9411180",
+    "alt": "Misty green mountains in the Nilgiris near Ooty",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Kavin Narain",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/green-mountain-under-white-clouds-9411180/"
+  },
+  {
+    "key": "ooty-3",
+    "kind": "photo",
+    "pexelsId": "38204436",
+    "alt": "Mountain train passing through forest near Ooty",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Kenneth Christopher",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/scenic-train-journey-through-ooty-s-lush-forest-38204436/"
+  },
+  {
+    "key": "varanasi-hero",
+    "kind": "hero",
+    "pexelsId": "34741303",
+    "alt": "Ghats of Varanasi along the Ganges at golden hour",
+    "focal": [
+      30,
+      55
+    ],
+    "author": "Arto Suraj",
+    "authorUrl": "https://www.pexels.com/@artosuraj/",
+    "sourceUrl": "https://www.pexels.com/photo/golden-hour-on-the-ghats-of-varanasi-india-34741303/"
+  },
+  {
+    "key": "varanasi-1",
+    "kind": "photo",
+    "pexelsId": "34741292",
+    "alt": "Rowing boats on the Ganges at sunset in Varanasi",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Arto Suraj",
+    "authorUrl": "https://www.pexels.com/@artosuraj/",
+    "sourceUrl": "https://www.pexels.com/photo/sunset-over-ganges-river-with-boats-in-varanasi-34741292/"
+  },
+  {
+    "key": "varanasi-2",
+    "kind": "photo",
+    "pexelsId": "36675455",
+    "alt": "Evening Ganga aarti on the ghats of Varanasi",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Subhrajyoti Paul",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/evening-ganga-aarti-ritual-in-varanasi-36675455/"
+  },
+  {
+    "key": "varanasi-3",
+    "kind": "photo",
+    "pexelsId": "20991957",
+    "alt": "Chet Singh Ghat on the Ganges in Varanasi",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Exequiel Labiano",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/chet-singh-ghat-over-ganges-river-20991957/"
+  },
+  {
+    "key": "tirumala-1",
+    "kind": "photo",
+    "pexelsId": "36771235",
+    "alt": "Gopuram of the Tirumala temple with a traditional lamp",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Vijay Richhiya",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/iconic-tirupati-temple-with-traditional-decor-36771235/"
+  },
+  {
+    "key": "tirumala-2",
+    "kind": "photo",
+    "pexelsId": "36771239",
+    "alt": "Sacred water tank at the temple in Tirupati",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Vijay Richhiya",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/sacred-water-tank-at-tirupati-hindu-temple-36771239/"
+  },
+  {
+    "key": "tirumala-3",
+    "kind": "photo",
+    "pexelsId": "38410656",
+    "alt": "Painted deity sculptures on a temple in Tirupati",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Mr Cool Hitman",
+    "authorUrl": "https://www.pexels.com/@mrcoolhitman/",
+    "sourceUrl": "https://www.pexels.com/photo/intricate-hindu-temple-architecture-in-tirupati-38410656/"
+  },
+  {
+    "key": "amritsar-1",
+    "kind": "photo",
+    "pexelsId": "5035710",
+    "alt": "Golden Temple reflected in the sacred pool at sunset, Amritsar",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Mike Tyurin",
+    "authorUrl": "https://www.pexels.com/@miketyurin/",
+    "sourceUrl": "https://www.pexels.com/photo/palace-at-waterfront-5035710/"
+  },
+  {
+    "key": "amritsar-2",
+    "kind": "photo",
+    "pexelsId": "12656931",
+    "alt": "Golden Temple lit up at night, Amritsar",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Dhally Romy",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/the-golden-temple-at-night-12656931/"
+  },
+  {
+    "key": "amritsar-3",
+    "kind": "photo",
+    "pexelsId": "18275863",
+    "alt": "Golden Temple under an evening sky in Amritsar",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Soubhagya Maharana",
+    "authorUrl": "https://www.pexels.com/@soubhagya23/",
+    "sourceUrl": "https://www.pexels.com/photo/golden-temple-in-amritsar-in-india-18275863/"
+  },
+  {
+    "key": "rishikesh-1",
+    "kind": "photo",
+    "pexelsId": "36123985",
+    "alt": "Laxman Jhula bridge over the Ganges in Rishikesh",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Capturing Rishikesh",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/scenic-view-of-laxman-jhula-in-rishikesh-india-36123985/"
+  },
+  {
+    "key": "rishikesh-2",
+    "kind": "photo",
+    "pexelsId": "29495753",
+    "alt": "Evening crowds at Har Ki Pauri ghat in Haridwar",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "INDU BIKASH SARKER",
+    "authorUrl": null,
+    "sourceUrl": "https://www.pexels.com/photo/vibrant-evening-scene-at-har-ki-pauri-ghat-29495753/"
+  },
+  {
+    "key": "rishikesh-3",
+    "kind": "photo",
+    "pexelsId": "35185649",
+    "alt": "Tera Manzil temple against green hills in Rishikesh",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Yogesh Sharma",
+    "authorUrl": "https://www.pexels.com/@yogeshsharma/",
+    "sourceUrl": "https://www.pexels.com/photo/tera-manzil-temple-in-rishikesh-india-35185649/"
+  },
+  {
+    "key": "clouds",
+    "kind": "cloud",
+    "pexelsId": "1493759",
+    "alt": "",
+    "focal": [
+      50,
+      55
+    ],
+    "author": "Brett Sayles",
+    "authorUrl": "https://www.pexels.com/@brett-sayles/",
+    "sourceUrl": "https://www.pexels.com/photo/sky-covered-by-clouds-1493759/"
+  }
+]
