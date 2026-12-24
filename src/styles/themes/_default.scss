@@ -1,5 +1,11 @@
 @use "../utils" as *;
 
+@media (min-width: 641px) {
+  :root {
+    --text-site-body: .9375rem;
+  }
+}
+
 :root {
   --ease: var(--ease-layout);
   --out: var(--ease-reveal);

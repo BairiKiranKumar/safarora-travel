@@ -65,7 +65,7 @@
 }
 
 .enquire__label {
-  font-size: 14px;
+  @include type(small);
   font-weight: 500;
   color: var(--color-text-secondary);
 }
@@ -78,7 +78,9 @@
   padding: 0 space(2.5);
   border-radius: var(--radius-photo);
   background: var(--color-background-tertiary-default);
-  font-size: 15px;
+  @include type(body);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
   text-align: left;
   transition: box-shadow .2s, background-color .2s;
 

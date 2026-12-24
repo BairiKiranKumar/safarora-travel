@@ -27,6 +27,7 @@
 }
 
 .gallery__count {
-  font-size: 14px;
+  @include type(small);
+  font-variant-numeric: tabular-nums;
   color: var(--color-ink-muted);
 }

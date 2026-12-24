@@ -11,7 +11,7 @@ import { cx } from "@/utils/cx";
  * `slot="description"`) or `aria-errormessage` (when `slot="errorMessage"`).
  *
  * Visuals come from Figma:
- *   - Inter Medium 12/16, letter-spacing 0.15px
+ *   - Medium 13/18, the smallest size allowed for supporting text
  *   - color text/secondary (default) or text/error-primary (invalid)
  *   - 1px top padding to align with the field's bottom edge
  */
@@ -25,7 +25,7 @@ export interface HintTextProps extends AriaTextProps {
 /** HintText's classes. Input's `errorMessage` reuses the invalid look. */
 export function hintTextClassName(isInvalid: boolean, className?: string) {
   return cx(
-    "pt-px text-caption-1-medium text-text-secondary",
+    "pt-px text-body-2-medium text-text-secondary",
     isInvalid && "text-text-error-primary",
     className,
   );

@@ -26,7 +26,7 @@ body {
   border-radius: var(--radius-photo);
   background: var(--color-ink);
   color: var(--color-white);
-  font-size: 14px;
+  @include type(small);
   transform: translateY(-160%);
   transition: transform .3s var(--out);
 

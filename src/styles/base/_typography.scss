@@ -1,7 +1,8 @@
+@use "../utils" as *;
+
 body {
   font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 400;
+  @include type(body);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -13,6 +14,20 @@ p {
   font-weight: inherit;
   line-height: inherit;
   color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p,
+li,
+blockquote,
+figcaption {
+  text-wrap: pretty;
 }
 
 .font-display {

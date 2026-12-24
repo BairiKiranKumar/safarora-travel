@@ -13,9 +13,7 @@
   h1 {
     max-width: 14ch;
     font-family: var(--font-display);
-    font-size: clamp(38px, 5vw, 72px);
-    font-weight: 400;
-    line-height: 1.05;
+    @include type(display);
   }
 
   p:not(.eyebrow) {

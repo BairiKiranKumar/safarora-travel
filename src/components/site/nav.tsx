@@ -55,7 +55,7 @@ export function Nav({ forceSolid, onHome, onSection }: { forceSolid: boolean; on
       <div className="site-nav__right">
         <button type="button" className="site-nav__whatsapp" onClick={() => openEnquiry()}>
           <RiWhatsappLine aria-hidden />
-          WhatsApp
+          <span className="site-nav__whatsapp-label">WhatsApp</span>
         </button>
         <button type="button" className="site-nav__pill" aria-label="Open menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
           <RiMenuLine className="size-[18px]" aria-hidden />
@@ -74,7 +74,7 @@ export function Nav({ forceSolid, onHome, onSection }: { forceSolid: boolean; on
                 key={link.href}
                 href={link.href}
                 onClick={(e) => go(e, link.href)}
-                className="border-b border-(--color-ink)/8 py-4 font-display text-[26px] text-(--color-ink)"
+                className="border-b border-(--color-ink)/8 py-4 font-display text-site-title-1 text-(--color-ink)"
               >
                 {link.label}
               </a>

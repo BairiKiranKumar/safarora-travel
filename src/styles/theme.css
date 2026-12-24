@@ -131,16 +131,82 @@
   --color-ink:         #1d1a1c;
   --color-ink-muted:   #5c5156;
   --color-ink-light:   #8a7f83;
+  --color-ink-soft:    #6e6368;
   --color-star:        #f7c325;
   --color-heart:       #ff4d5e;
 
-  --font-sans: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif,
+  --font-sans: var(--font-rupee), var(--font-urbanist), ui-sans-serif, system-ui, sans-serif,
                "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
                "Noto Color Emoji";
   --font-display: var(--font-gilda), "Times New Roman", serif;
 
   --ease-layout: cubic-bezier(.65, 0, .35, 1);
   --ease-reveal: cubic-bezier(.16, 1, .3, 1);
+
+  --text-site-hero: 8.25vw;
+  --text-site-hero--line-height: .9;
+  --text-site-hero--letter-spacing: -.01em;
+  --text-site-hero--font-weight: 700;
+  --text-site-hero-split: 9.6vw;
+  --text-site-hero-split--line-height: .95;
+  --text-site-hero-split--letter-spacing: -.01em;
+  --text-site-hero-split--font-weight: 700;
+  --text-site-display: clamp(2.375rem, 5vw, 4.5rem);
+  --text-site-display--line-height: 1.05;
+  --text-site-display--letter-spacing: -.01em;
+  --text-site-display--font-weight: 400;
+  --text-site-numeral: clamp(2.75rem, 4.6vw, 4.375rem);
+  --text-site-numeral--line-height: 1;
+  --text-site-numeral--letter-spacing: 0;
+  --text-site-numeral--font-weight: 400;
+  --text-site-heading-1: clamp(1.875rem, 3.2vw, 3rem);
+  --text-site-heading-1--line-height: 1.08;
+  --text-site-heading-1--letter-spacing: -.01em;
+  --text-site-heading-1--font-weight: 400;
+  --text-site-heading-2: clamp(1.875rem, 2.65vw, 2.5rem);
+  --text-site-heading-2--line-height: 1.1;
+  --text-site-heading-2--letter-spacing: -.01em;
+  --text-site-heading-2--font-weight: 400;
+  --text-site-heading-3: clamp(1.625rem, 2.45vw, 2.25rem);
+  --text-site-heading-3--line-height: 1.15;
+  --text-site-heading-3--letter-spacing: -.005em;
+  --text-site-heading-3--font-weight: 400;
+  --text-site-title-1: 1.625rem;
+  --text-site-title-1--line-height: 1.2;
+  --text-site-title-1--letter-spacing: -.01em;
+  --text-site-title-1--font-weight: 400;
+  --text-site-title-2: clamp(1.25rem, 1.6vw, 1.5rem);
+  --text-site-title-2--line-height: 1.3;
+  --text-site-title-2--letter-spacing: 0;
+  --text-site-title-2--font-weight: 400;
+  --text-site-title-3: 1.25rem;
+  --text-site-title-3--line-height: 1.35;
+  --text-site-title-3--letter-spacing: 0;
+  --text-site-title-3--font-weight: 600;
+  --text-site-title-4: 1.125rem;
+  --text-site-title-4--line-height: 1.3;
+  --text-site-title-4--letter-spacing: 0;
+  --text-site-title-4--font-weight: 500;
+  --text-site-body: 1rem;
+  --text-site-body--line-height: 1.6;
+  --text-site-body--letter-spacing: 0;
+  --text-site-body--font-weight: 400;
+  --text-site-control: .9375rem;
+  --text-site-control--line-height: 1.5;
+  --text-site-control--letter-spacing: 0;
+  --text-site-control--font-weight: 400;
+  --text-site-small: .875rem;
+  --text-site-small--line-height: 1.5;
+  --text-site-small--letter-spacing: 0;
+  --text-site-small--font-weight: 400;
+  --text-site-caption: .8125rem;
+  --text-site-caption--line-height: 1.5;
+  --text-site-caption--letter-spacing: 0;
+  --text-site-caption--font-weight: 400;
+  --text-site-label: .75rem;
+  --text-site-label--line-height: 1.4;
+  --text-site-label--letter-spacing: 0;
+  --text-site-label--font-weight: 600;
 }
 
 /* ---------------------------------------------------------------------------
@@ -196,7 +262,7 @@
   --color-text-tertiary:        var(--color-ink-light);
   --color-text-disabled:        var(--color-neutral-300);
   --color-text-disabled-danger: var(--color-red-300);
-  --color-text-placeholder:     var(--color-neutral-400);
+  --color-text-placeholder:     var(--color-ink-soft);
   --color-text-error-primary:   var(--color-red-500);
   --color-text-destructive: color-mix(in srgb, var(--color-red-700) 80%, var(--color-neutral-600));
   --color-input-disabled-text:  var(--color-neutral-300);

@@ -1,8 +1,7 @@
 @use "../utils" as *;
 
 .eyebrow {
-  font-size: 12px;
-  font-weight: 600;
+  @include type(label);
   letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--color-ink-muted);

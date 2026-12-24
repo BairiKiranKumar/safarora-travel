@@ -17,13 +17,13 @@
 }
 
 .footer__brand {
-  font-size: 26px;
+  @include type(title-1);
   font-weight: 300;
 }
 
 .footer__tagline {
   margin-top: space(1);
-  font-size: 14px;
+  @include type(small);
   color: var(--color-ink-muted);
 }
 
@@ -31,15 +31,14 @@
   display: flex;
   flex-wrap: wrap;
   gap: space(4.5) space(11);
-  font-size: 14.5px;
+  @include type(control);
 
   dt {
     display: flex;
     align-items: center;
     gap: space(1.25);
     margin-bottom: space(1);
-    font-size: 12px;
-    font-weight: 600;
+    @include type(label);
     letter-spacing: .12em;
     text-transform: uppercase;
     color: var(--color-ink-muted);
@@ -50,6 +49,6 @@
   margin-top: space(9);
   padding-top: space(5);
   border-top: 1px solid fade(ink, .08);
-  font-size: 13px;
+  @include type(caption);
   color: var(--color-ink-muted);
 }

@@ -53,7 +53,7 @@ export function EnquiryDialog() {
           <ModalBody>
             <pre
               data-testid="enquiry-message"
-              className="whitespace-pre-wrap rounded-[14px] bg-(--color-peach-light) p-4 font-sans text-[15px] leading-relaxed text-(--color-ink)"
+              className="whitespace-pre-wrap rounded-[14px] bg-(--color-peach-light) p-4 font-sans text-site-body text-(--color-ink)"
             >
               {enquiry.message}
             </pre>

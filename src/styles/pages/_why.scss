@@ -9,8 +9,7 @@
 
 .why__heading {
   margin-top: space(3.5);
-  font-size: clamp(30px, 3.2vw, 48px);
-  line-height: 1.08;
+  @include type(heading-1);
 }
 
 .why__photo {
@@ -52,15 +51,13 @@
 }
 
 .why__item-title {
-  font-size: 20px;
-  font-weight: 600;
+  @include type(title-3);
 }
 
 .why__item-text {
   margin-top: space(1.5);
-  max-width: 44ch;
-  font-size: 15px;
-  line-height: 1.6;
+  max-width: 48ch;
+  @include type(body);
   color: var(--color-ink-muted);
 }
 

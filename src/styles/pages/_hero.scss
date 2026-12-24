@@ -65,19 +65,15 @@
   z-index: 1;
   left: 2.6vw;
   top: calc(var(--nav-height) + 3.2vh);
-  font-size: 8.25vw;
-  font-weight: 700;
-  line-height: .9;
+  @include type(hero);
   text-transform: uppercase;
   white-space: nowrap;
-  letter-spacing: -.01em;
 }
 
 .hero__title--split {
   left: 7vw;
   top: calc(var(--nav-height) + 5vh);
-  font-size: 9.6vw;
-  line-height: .95;
+  @include type(hero-split);
 }
 
 .hero__title-line {
@@ -265,17 +261,16 @@
 
 .hero__caption-heading {
   margin: space(-1) 0 space(2);
-  font-size: clamp(26px, 2.75vw, 40px);
+  @include type(heading-2);
   font-weight: 300;
-  line-height: 1.1;
+  letter-spacing: 0;
   white-space: nowrap;
   text-shadow: var(--shadow-caption);
 }
 
 .hero__caption-body {
   max-width: 250px;
-  font-size: clamp(12px, 1vw, 14.5px);
-  line-height: 1.45;
+  @include type(small);
   opacity: .88;
   text-shadow: var(--shadow-caption-body);
 }

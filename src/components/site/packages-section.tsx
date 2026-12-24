@@ -92,8 +92,8 @@ export const PackagesSection = forwardRef<
         </div>
       ) : (
         <div className="stays__empty">
-          <p className="font-display text-[28px] leading-tight">Nothing matches yet</p>
-          <p className="max-w-[46ch] text-[15px] text-(--color-ink-muted)">
+          <p className="font-display text-site-heading-3">Nothing matches yet</p>
+          <p className="max-w-[46ch] text-site-body text-(--color-ink-muted)">
             No sample package fits these choices. {brand.name} can plan a custom trip around your dates, destination and budget.
           </p>
           <div className="flex flex-wrap justify-center gap-3">

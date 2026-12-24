@@ -10,13 +10,12 @@
 
 .reviews__heading {
   margin-top: space(3.5);
-  font-size: clamp(30px, 3.2vw, 48px);
-  line-height: 1.08;
+  @include type(heading-1);
 }
 
 .reviews__note {
   margin-top: space(2.5);
-  font-size: 14px;
+  @include type(small);
   color: var(--color-ink-muted);
 }
 
@@ -47,19 +46,18 @@
   padding: space(.75) space(2.25);
   border-radius: var(--radius-pill);
   background: var(--color-peach);
-  font-size: 11.5px;
-  font-weight: 600;
+  @include type(label);
   color: var(--color-ink-muted);
 }
 
 .review__quote {
   flex: 1;
-  font-size: clamp(19px, 1.5vw, 23px);
+  @include type(title-2);
   line-height: 1.35;
 }
 
 .review__by {
-  font-size: 14px;
+  @include type(small);
   font-weight: 600;
 }
 

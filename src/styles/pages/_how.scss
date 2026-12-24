@@ -20,8 +20,7 @@
 .how__heading {
   max-width: 18ch;
   margin-top: space(3.5);
-  font-size: clamp(30px, 3.2vw, 48px);
-  line-height: 1.08;
+  @include type(heading-1);
 }
 
 .how__steps {
@@ -41,8 +40,8 @@
   position: absolute;
   top: space(4.5);
   right: 0;
-  font-size: clamp(44px, 4.6vw, 70px);
-  line-height: 1;
+  @include type(numeral);
+  font-variant-numeric: tabular-nums;
   color: fade(white, .14);
 }
 
@@ -54,15 +53,13 @@
 
 .how__step-title {
   margin-top: space(4.5);
-  font-size: 20px;
-  font-weight: 600;
+  @include type(title-3);
 }
 
 .how__step-text {
   margin-top: space(2);
-  max-width: 34ch;
-  font-size: 15px;
-  line-height: 1.6;
+  max-width: 46ch;
+  @include type(body);
   color: fade(white, .78);
 }
 

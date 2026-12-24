@@ -29,6 +29,13 @@
   }
 }
 
+@mixin type($name) {
+  font-size: var(--text-site-#{$name});
+  line-height: var(--text-site-#{$name}--line-height);
+  letter-spacing: var(--text-site-#{$name}--letter-spacing);
+  font-weight: var(--text-site-#{$name}--font-weight);
+}
+
 @mixin focus-ring-inset {
   &:focus-visible {
     box-shadow: var(--focus-ring-inset);

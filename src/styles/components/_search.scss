@@ -60,7 +60,7 @@
 
 .search__label {
   overflow: hidden;
-  font-size: 21px;
+  @include type(title-3);
   font-weight: 500;
   line-height: 1.2;
   text-overflow: ellipsis;
@@ -69,8 +69,9 @@
 
 .search__sub {
   overflow: hidden;
-  font-size: 13px;
+  @include type(caption);
   line-height: 1.4;
+  font-variant-numeric: tabular-nums;
   color: var(--color-ink-muted);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -154,7 +155,7 @@
   width: 100%;
   padding: space(2.5) space(3);
   border-radius: var(--radius-photo);
-  font-size: 15px;
+  @include type(control);
   text-align: left;
   transition: background-color .2s;
 
@@ -182,7 +183,7 @@
   border-radius: var(--radius-card);
   background: var(--color-ink);
   color: var(--color-white);
-  font-size: 14.5px;
+  @include type(control);
   font-weight: 600;
   transition: background-color .2s, transform .2s var(--out);
 
@@ -197,7 +198,7 @@
 
 @include below-tablet {
   .search__label {
-    font-size: 18px;
+    font-size: var(--text-site-title-4);
   }
 
   .search__field {
@@ -223,11 +224,7 @@
   }
 
   .search__label {
-    font-size: 16px;
-  }
-
-  .search__sub {
-    font-size: 12px;
+    font-size: var(--text-site-body);
   }
 
   .search__send {
@@ -249,7 +246,7 @@
     width: auto;
     height: auto;
     clip-path: none;
-    font-size: 15px;
+    @include type(control);
     font-weight: 600;
   }
 

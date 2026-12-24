@@ -83,15 +83,15 @@ export function EnquiryForm({ prefillRef }: { prefillRef: React.RefObject<((dest
         <img src={photo.small.src} width={photo.small.width} height={photo.small.height} alt={photo.alt} loading="lazy" style={{ objectPosition: objectPosition(photo) }} />
         <div className="enquire__visual-text">
           <p className="eyebrow eyebrow--light">Plan a trip</p>
-          <p className="font-display text-[clamp(28px,3vw,42px)] leading-[1.05] text-white">Tell us where. We will plan the rest.</p>
+          <p className="font-display text-site-heading-2 text-white">Tell us where. We will plan the rest.</p>
         </div>
       </div>
 
       <form className="enquire__form reveal" onSubmit={submit} noValidate aria-labelledby="enquire-heading">
-        <h2 id="enquire-heading" className="font-display text-[clamp(26px,2.45vw,36px)] leading-tight">
+        <h2 id="enquire-heading" className="font-display text-site-heading-3">
           Send an enquiry
         </h2>
-        <p className="text-[14.5px] text-(--color-ink-muted)">
+        <p className="text-site-body text-(--color-ink-muted)">
           Your message opens as a WhatsApp preview for {brand.name}. Nothing you type is stored.
         </p>
 

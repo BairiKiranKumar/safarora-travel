@@ -38,7 +38,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: space(1.5);
-    font-size: 12.5px;
+    @include type(caption);
   }
 
   a {
@@ -157,14 +157,13 @@
   display: grid;
   place-items: center;
   background: fade(soot, .52);
-  font-size: 22px;
+  @include type(title-2);
   font-weight: 600;
   color: var(--color-white);
 }
 
 .detail__title {
-  font-size: clamp(30px, 2.65vw, 40px);
-  line-height: 1.1;
+  @include type(heading-2);
 }
 
 .detail__planned {
@@ -172,37 +171,37 @@
   align-items: center;
   gap: space(2);
   margin-top: space(3);
-  font-size: 14px;
+  @include type(small);
 }
 
 .detail__monogram {
   display: grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: var(--accent);
   color: var(--on-accent);
-  font-size: 8.5px;
+  @include type(label);
   font-weight: 700;
 }
 
 .detail__meta {
   margin-top: space(1.5);
-  font-size: 14px;
+  @include type(small);
   color: var(--color-ink-muted);
 }
 
 .detail__subhead {
   margin-top: space(7.5);
-  font-size: 24px;
+  @include type(title-2);
   line-height: 1.2;
 }
 
 .detail__about {
+  max-width: 68ch;
   margin-top: space(2.5);
-  font-size: 15px;
-  line-height: 1.65;
+  @include type(body);
   color: var(--color-ink-muted);
 }
 
@@ -216,14 +215,15 @@
     display: flex;
     align-items: flex-start;
     gap: space(2.25);
-    font-size: 13.5px;
+    @include type(small);
     line-height: 1.4;
   }
 }
 
 .detail__also {
+  max-width: 68ch;
   margin-top: space(3.5);
-  font-size: 13.5px;
+  @include type(small);
   color: var(--color-ink-muted);
 }
 
@@ -252,7 +252,7 @@
 }
 
 .detail__day {
-  font-size: 12.5px;
+  @include type(caption);
   font-weight: 700;
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -261,20 +261,20 @@
 }
 
 .detail__day-title {
-  font-size: 15px;
+  @include type(control);
   font-weight: 600;
 }
 
 .detail__day-text {
+  max-width: 68ch;
   margin-top: space(.75);
-  font-size: 14px;
-  line-height: 1.55;
+  @include type(body);
   color: var(--color-ink-muted);
 }
 
 .detail__excluded {
   margin-top: space(3);
-  font-size: 14px;
+  @include type(body);
   line-height: 1.8;
   color: var(--color-ink-muted);
 
