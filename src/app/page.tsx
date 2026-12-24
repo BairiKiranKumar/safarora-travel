@@ -1,9 +1,8 @@
-import { brandMetadata, demoBrand, imagesFor } from "@/brands";
+import { basePathFor, brandMetadata, demoBrand, imagesFor, siteCloud } from "@/brands";
 import { BrandSite } from "@/components/site/brand-site";
-import { cloud } from "@/content/images";
 
 export const metadata = brandMetadata(demoBrand);
 
 export default function Home() {
-  return <BrandSite brand={demoBrand} images={imagesFor(demoBrand)} cloud={cloud} basePath="/" />;
+  return <BrandSite brand={demoBrand} images={imagesFor(demoBrand)} cloud={siteCloud} basePath={basePathFor(demoBrand)} />;
 }

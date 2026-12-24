@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { basePathFor, brandByPitchId, brandMetadata, imagesFor, pitchIds } from "@/brands";
+import { basePathFor, brandByPitchId, brandMetadata, imagesFor, pitchIds, siteCloud } from "@/brands";
 import { BrandSite } from "@/components/site/brand-site";
-import { cloud } from "@/content/images";
 
 export const dynamicParams = false;
 
@@ -20,5 +19,5 @@ export default async function AgencyPackage({ params }: PageProps<"/for/[pitchId
   const { pitchId, slug } = await params;
   const brand = brandByPitchId(pitchId);
   if (!brand || !brand.packages.some((p) => p.slug === slug)) notFound();
-  return <BrandSite brand={brand} images={imagesFor(brand)} cloud={cloud} basePath={basePathFor(brand)} initialSlug={slug} />;
+  return <BrandSite brand={brand} images={imagesFor(brand)} cloud={siteCloud} basePath={basePathFor(brand)} initialSlug={slug} />;
 }

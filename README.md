@@ -2,9 +2,28 @@
 
 A concept website for Hyderabad travel agencies, built as a static Next.js site. The home page is the Safarora demo brand. Each agency also gets its own private page at `/for/<id>/`, which shows that agency's name, colours, contact details and packages and nothing from any other brand.
 
+**Live demo:** [https://bairikirankumar.github.io/safarora-travel/](https://bairikirankumar.github.io/safarora-travel/)
+
 Enquiries are composed as WhatsApp messages. Every brand currently runs in preview mode, so the site shows the exact message in a dialog with a Copy button and never opens WhatsApp or sends anything.
 
 All prices, reviews and itineraries are samples.
+
+## Screenshots
+
+### Home & Search
+![Safarora hero section with search bar](docs/screenshots/desktop-hero.jpg)
+
+### Recommended Packages
+![Safarora recommended packages grid with filters](docs/screenshots/desktop-packages.jpg)
+
+### Package Detail
+![Thailand Island Escape package detail page](docs/screenshots/desktop-package-detail.jpg)
+
+### Panoramic Footer
+![Safarora full-width responsive panoramic footer](docs/screenshots/desktop-footer.jpg)
+
+### Mobile View
+<img src="docs/screenshots/mobile-home.jpg" alt="Safarora mobile home view" width="320" />
 
 ## Run it
 

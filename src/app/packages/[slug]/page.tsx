@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { brandMetadata, demoBrand, imagesFor } from "@/brands";
+import { basePathFor, brandMetadata, demoBrand, imagesFor, siteCloud } from "@/brands";
 import { BrandSite } from "@/components/site/brand-site";
-import { cloud } from "@/content/images";
 
 export const dynamicParams = false;
 
@@ -18,5 +17,5 @@ export async function generateMetadata({ params }: PageProps<"/packages/[slug]">
 export default async function PackagePage({ params }: PageProps<"/packages/[slug]">) {
   const { slug } = await params;
   if (!demoBrand.packages.some((p) => p.slug === slug)) notFound();
-  return <BrandSite brand={demoBrand} images={imagesFor(demoBrand)} cloud={cloud} basePath="/" initialSlug={slug} />;
+  return <BrandSite brand={demoBrand} images={imagesFor(demoBrand)} cloud={siteCloud} basePath={basePathFor(demoBrand)} initialSlug={slug} />;
 }
