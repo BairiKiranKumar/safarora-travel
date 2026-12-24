@@ -1,0 +1,22 @@
+@use "../utils" as *;
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+
+  &[data-revealed="true"] {
+    opacity: 1;
+    transform: none;
+    transition: opacity .9s var(--out), transform 1.1s var(--out);
+    transition-delay: calc(var(--col, 0) * 90ms);
+  }
+
+  @include reduced-motion {
+    &,
+    &[data-revealed="true"] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}

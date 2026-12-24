@@ -1,0 +1,75 @@
+@use "../utils" as *;
+
+.reviews {
+  padding: clamp(90px, 11vw, 160px) var(--page-pad) 0;
+}
+
+.reviews__head {
+  max-width: 640px;
+}
+
+.reviews__heading {
+  margin-top: space(3.5);
+  font-size: clamp(30px, 3.2vw, 48px);
+  line-height: 1.08;
+}
+
+.reviews__note {
+  margin-top: space(2.5);
+  font-size: 14px;
+  color: var(--color-ink-muted);
+}
+
+.reviews__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 30px);
+  margin-top: space(10);
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: space(4.5);
+  padding: space(7);
+  border-radius: var(--radius-popover);
+  background: fade(white, .62);
+  box-shadow: var(--shadow-review);
+
+  &:nth-child(2),
+  &:nth-child(2)[data-revealed="true"] {
+    transform: translateY(28px);
+  }
+}
+
+.review__label {
+  align-self: flex-start;
+  padding: space(.75) space(2.25);
+  border-radius: var(--radius-pill);
+  background: var(--color-peach);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.review__quote {
+  flex: 1;
+  font-size: clamp(19px, 1.5vw, 23px);
+  line-height: 1.35;
+}
+
+.review__by {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@include below-tablet {
+  .reviews__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .review:nth-child(2),
+  .review:nth-child(2)[data-revealed="true"] {
+    transform: none;
+  }
+}

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Gilda_Display, Urbanist } from "next/font/google";
 import "@/styles/globals.css";
-import "@/styles/site.css";
+import "@/styles/main.scss";
 
 const urbanist = Urbanist({
   variable: "--font-urbanist",

@@ -1,0 +1,3 @@
+:focus-visible:not([data-rac], [role="dialog"]) {
+  box-shadow: var(--focus-ring);
+}

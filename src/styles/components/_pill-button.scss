@@ -1,0 +1,23 @@
+@use "../utils" as *;
+
+.site-pill-button {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  min-height: 46px;
+  padding: 0 space(5.5);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color .3s var(--out), transform .3s var(--out);
+
+  &:hover {
+    background: var(--accent-hover);
+  }
+
+  &:active {
+    transform: scale(.98);
+  }
+}

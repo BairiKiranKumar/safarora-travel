@@ -1,0 +1,27 @@
+@use "../utils" as *;
+
+.wa-bar {
+  display: none;
+}
+
+@include below-phone {
+  .wa-bar {
+    position: fixed;
+    z-index: 35;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: block;
+    padding: space(2.5) space(4) calc(#{space(2.5)} + env(safe-area-inset-bottom));
+    background: fade(peach-light, .9);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-bar);
+    transform: translateY(110%);
+    transition: transform .45s var(--out);
+
+    &[data-visible="true"] {
+      transform: none;
+    }
+  }
+}

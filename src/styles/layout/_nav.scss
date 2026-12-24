@@ -1,0 +1,166 @@
+@use "../utils" as *;
+
+.site-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(6);
+  height: var(--nav-height);
+  padding: 0 var(--page-pad);
+  color: fade(white, .92);
+  border-bottom: 1px solid fade(white, .28);
+  transition: background-color .5s, color .5s, border-color .5s;
+
+  &[data-solid="true"] {
+    background: fade(peach, .86);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    color: var(--color-ink);
+    border-bottom-color: fade(ink, .08);
+  }
+}
+
+.site-nav__left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.site-nav__logo {
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+
+.site-nav__divider {
+  width: 1px;
+  height: 42px;
+  margin: 0 space(7);
+  background: currentColor;
+  opacity: .45;
+}
+
+.site-nav__area {
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.site-nav__links {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  gap: space(11);
+  transform: translateX(-50%);
+}
+
+.site-nav__link {
+  position: relative;
+  padding: space(1.5) 0;
+  font-size: 14.5px;
+  white-space: nowrap;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .45s var(--out);
+  }
+
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+.site-nav__right {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: space(5.5);
+}
+
+.site-nav__whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: space(1.75);
+  font-size: 14px;
+  white-space: nowrap;
+
+  svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+.site-nav__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2.5);
+  padding: space(1.25) space(1.25) space(1.25) space(2.5);
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-tab);
+}
+
+.site-nav__monogram {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-size: 11px;
+  font-weight: 700;
+  transition: background-color .5s, color .5s;
+
+  .site-nav[data-solid="true"] & {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+}
+
+@include below-tablet {
+  .site-nav__links {
+    display: none;
+  }
+
+  .site-nav__whatsapp span,
+  .site-nav__whatsapp {
+    font-size: 0;
+    gap: 0;
+  }
+
+  .site-nav__whatsapp svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@include below-phone {
+  .site-nav__divider,
+  .site-nav__area {
+    display: none;
+  }
+
+  .site-nav__logo {
+    min-width: 0;
+    overflow: hidden;
+    font-size: min(23px, 4.9vw);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .site-nav__right {
+    gap: space(4);
+  }
+}

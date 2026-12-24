@@ -1,0 +1,9 @@
+@use "sass:math";
+
+@function space($n) {
+  @return calc(var(--spacing) * #{$n});
+}
+
+@function fade($token, $alpha) {
+  @return color-mix(in srgb, var(--color-#{$token}) #{math.percentage($alpha)}, transparent);
+}

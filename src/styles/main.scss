@@ -1,0 +1,38 @@
+@use "sass:meta";
+
+@layer theme {
+  @include meta.load-css("themes/default");
+}
+
+@layer base {
+  @include meta.load-css("base/reset");
+  @include meta.load-css("base/typography");
+  @include meta.load-css("base/focus");
+}
+
+@layer components {
+  @include meta.load-css("layout/page");
+  @include meta.load-css("layout/nav");
+  @include meta.load-css("layout/footer");
+  @include meta.load-css("layout/mobile-bar");
+
+  @include meta.load-css("components/eyebrow");
+  @include meta.load-css("components/pill-button");
+  @include meta.load-css("components/cursor");
+  @include meta.load-css("components/reveal");
+  @include meta.load-css("components/search");
+  @include meta.load-css("components/stepper");
+  @include meta.load-css("components/card");
+  @include meta.load-css("components/filters");
+  @include meta.load-css("components/gallery");
+  @include meta.load-css("components/booking");
+
+  @include meta.load-css("pages/hero");
+  @include meta.load-css("pages/packages");
+  @include meta.load-css("pages/why");
+  @include meta.load-css("pages/how");
+  @include meta.load-css("pages/reviews");
+  @include meta.load-css("pages/enquire");
+  @include meta.load-css("pages/detail");
+  @include meta.load-css("pages/not-found");
+}

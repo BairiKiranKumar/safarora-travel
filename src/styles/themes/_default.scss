@@ -1,0 +1,71 @@
+@use "../utils" as *;
+
+:root {
+  --ease: var(--ease-layout);
+  --out: var(--ease-reveal);
+  --page-pad: clamp(20px, 9.5vw, 170px);
+  --nav-height: 74px;
+
+  --accent: var(--color-accent-500);
+  --accent-hover: var(--color-accent-600);
+  --on-accent: var(--brand-on-accent, var(--color-ink));
+
+  --color-mauve: #54404a;
+  --color-hero-ground: #6d5560;
+  --color-card-ground: #d9b8a6;
+  --color-photo-ground: #ead0c0;
+  --color-place-hover: #fbefe7;
+  --color-booking-ground: #f5f1ef;
+  --color-sample: #fbe3d4;
+  --color-panel-top: #5b4650;
+  --color-panel-mid: #2a2226;
+  --color-peach-deep: #f3c9b1;
+  --color-blush: #ffece2;
+  --color-cocoa: #6e3c32;
+  --color-ember: #3c1e1e;
+  --color-clay: #78463c;
+  --color-sand: #785046;
+  --color-umber: #50281e;
+  --color-dusk: #281419;
+  --color-night: #28181e;
+  --color-shade: #190e12;
+  --color-soot: #141012;
+  --color-smoke: #483e44;
+
+  --radius-hair: 3px;
+  --radius-tag: 6px;
+  --radius-tab: 9px;
+  --radius-photo: 10px;
+  --radius-send: 11px;
+  --radius-card: 12px;
+  --radius-field: 14px;
+  --radius-popover: 18px;
+  --radius-chip: 20px;
+  --radius-search-sm: 22px;
+  --radius-panel: 24px;
+  --radius-search: 26px;
+  --radius-feature: 28px;
+  --radius-pill: 999px;
+
+  --shadow-package: 0 12px 30px #{fade(cocoa, .16)};
+  --shadow-package-hover: 0 22px 44px #{fade(cocoa, .26)};
+  --shadow-thumb: 0 10px 26px #{fade(ember, .28)};
+  --shadow-thumb-hover: 0 16px 36px #{fade(ember, .4)};
+  --shadow-heart: 0 4px 12px #{fade(ember, .16)};
+  --shadow-search: 0 18px 60px #{fade(clay, .16)};
+  --shadow-pause: 0 6px 18px #{fade(clay, .16)};
+  --shadow-field: 0 8px 24px #{fade(sand, .14)};
+  --shadow-popover: 0 30px 80px #{fade(umber, .22)}, 0 4px 14px #{fade(umber, .08)};
+  --shadow-photo: 0 20px 50px #{fade(cocoa, .18)};
+  --shadow-form: 0 20px 60px #{fade(cocoa, .12)};
+  --shadow-review: 0 12px 30px #{fade(cocoa, .08)};
+  --shadow-booking: 0 20px 60px #{fade(cocoa, .14)}, 0 2px 8px #{fade(cocoa, .06)};
+  --shadow-tile: 0 8px 20px #{fade(cocoa, .12)};
+  --shadow-tile-hover: 0 16px 30px #{fade(cocoa, .22)};
+  --shadow-bar: 0 -8px 24px #{fade(cocoa, .1)};
+  --shadow-caption: 0 2px 18px #{fade(dusk, .35)};
+  --shadow-caption-body: 0 1px 10px #{fade(dusk, .35)};
+
+  --focus-ring: 0 0 0 2px var(--color-white), 0 0 0 4px var(--color-ink);
+  --focus-ring-inset: inset 0 0 0 2px var(--color-ink), inset 0 0 0 4px var(--color-white);
+}

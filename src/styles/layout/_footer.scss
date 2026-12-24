@@ -1,0 +1,55 @@
+@use "../utils" as *;
+
+.footer {
+  padding: space(12) var(--page-pad) space(10);
+  border-top: 1px solid fade(ink, .1);
+
+  .detail & {
+    background: var(--color-white);
+  }
+}
+
+.footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: space(8);
+}
+
+.footer__brand {
+  font-size: 26px;
+  font-weight: 300;
+}
+
+.footer__tagline {
+  margin-top: space(1);
+  font-size: 14px;
+  color: var(--color-ink-muted);
+}
+
+.footer__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(4.5) space(11);
+  font-size: 14.5px;
+
+  dt {
+    display: flex;
+    align-items: center;
+    gap: space(1.25);
+    margin-bottom: space(1);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+}
+
+.footer__disclaimer {
+  margin-top: space(9);
+  padding-top: space(5);
+  border-top: 1px solid fade(ink, .08);
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}

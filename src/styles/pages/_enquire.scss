@@ -1,0 +1,141 @@
+@use "../utils" as *;
+
+.enquire {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 44px);
+  padding: clamp(110px, 12vw, 180px) var(--page-pad) clamp(90px, 10vw, 140px);
+}
+
+.enquire__visual {
+  position: relative;
+  overflow: hidden;
+  min-height: 420px;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-photo);
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #{fade(night, .05)} 30%, #{fade(night, .7)} 100%);
+  }
+}
+
+.enquire__visual-text {
+  position: absolute;
+  z-index: 1;
+  left: clamp(22px, 3vw, 40px);
+  right: clamp(22px, 3vw, 40px);
+  bottom: clamp(22px, 3vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: space(2.5);
+}
+
+.enquire__form {
+  display: flex;
+  flex-direction: column;
+  gap: space(4.5);
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: var(--radius-panel);
+  background: var(--color-white);
+  box-shadow: var(--shadow-form);
+}
+
+.enquire__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: space(4.5);
+}
+
+.enquire__dates {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: space(1);
+}
+
+.enquire__label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.enquire__date-button {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  height: 36px;
+  padding: 0 space(2.5);
+  border-radius: var(--radius-photo);
+  background: var(--color-background-tertiary-default);
+  font-size: 15px;
+  text-align: left;
+  transition: box-shadow .2s;
+
+  &:hover {
+    box-shadow: inset 0 0 0 2px var(--color-border-button-hover);
+  }
+
+  @include focus-ring;
+}
+
+.enquire__calendar {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + #{space(2)});
+  left: 0;
+  padding: space(3.5);
+  border-radius: var(--radius-popover);
+  background: var(--color-white);
+  box-shadow: var(--shadow-popover);
+  animation: pop-drop .45s var(--out);
+}
+
+.enquire__travellers {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: space(2.5);
+}
+
+.enquire__submit {
+  align-self: flex-start;
+  margin-top: space(1);
+}
+
+@include below-tablet {
+  .enquire {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@include below-phone {
+  .enquire__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .enquire__visual {
+    min-height: 300px;
+  }
+
+  .enquire__submit {
+    align-self: stretch;
+    justify-content: center;
+  }
+}
+
+@include reduced-motion {
+  .enquire__calendar {
+    animation: none !important;
+  }
+}

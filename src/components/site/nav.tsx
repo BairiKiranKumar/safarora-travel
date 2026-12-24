@@ -53,7 +53,7 @@ export function Nav({ forceSolid, onHome, onSection }: { forceSolid: boolean; on
 
       <div className="site-nav__right">
         <button type="button" className="site-nav__whatsapp" onClick={() => openEnquiry()}>
-          <RiWhatsappLine className="size-[17px]" aria-hidden />
+          <RiWhatsappLine aria-hidden />
           WhatsApp
         </button>
         <button type="button" className="site-nav__pill" aria-label="Open menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>

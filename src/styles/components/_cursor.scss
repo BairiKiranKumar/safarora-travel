@@ -1,0 +1,71 @@
+@use "../utils" as *;
+
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+html.has-custom-cursor input:not([type="button"], [type="submit"], [type="checkbox"], [type="radio"]),
+html.has-custom-cursor textarea,
+html.has-custom-cursor [contenteditable="true"] {
+  cursor: text !important;
+}
+
+.site-cursor {
+  --size: 26px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  border-radius: 50%;
+  border: 0 solid transparent;
+  background: fade(smoke, .55);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    width .25s var(--out),
+    height .25s var(--out),
+    margin .25s var(--out),
+    background-color .25s var(--out),
+    border-width .25s var(--out),
+    opacity .2s linear;
+
+  &[data-visible="true"] {
+    opacity: 1;
+  }
+
+  &[data-state="hover"] {
+    --size: 38px;
+    background: fade(smoke, .35);
+  }
+
+  &[data-state="down"] {
+    --size: 44px;
+    background: transparent;
+    border: 5px solid fade(soot, .9);
+  }
+
+  &[data-state="text"] {
+    opacity: 0;
+  }
+
+  .cursor-rec & {
+    --size: 50px;
+  }
+
+  .cursor-rec &[data-state="hover"] {
+    --size: 58px;
+  }
+
+  .cursor-rec &[data-state="down"] {
+    --size: 62px;
+    border-width: 7px;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}

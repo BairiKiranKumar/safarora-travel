@@ -1,0 +1,265 @@
+@use "../utils" as *;
+
+.search {
+  position: relative;
+}
+
+.search__bar {
+  display: flex;
+  align-items: center;
+  gap: space(1);
+  height: 90px;
+  padding: 0 space(3) 0 space(2.25);
+  border-radius: var(--radius-search);
+  background: fade(white, .93);
+  box-shadow: var(--shadow-search);
+}
+
+.search__field {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: space(3);
+  min-width: 0;
+  height: 72px;
+  padding: 0 space(4);
+  border-radius: var(--radius-field);
+  text-align: left;
+  transition: background-color .35s var(--out), box-shadow .35s var(--out);
+
+  &[data-wide="true"] {
+    flex-grow: 1.35;
+  }
+
+  &[data-raised="true"],
+  &:hover {
+    background: var(--color-white);
+    box-shadow: var(--shadow-field);
+  }
+
+  @include focus-ring;
+
+  &[data-raised="true"],
+  &:hover {
+    @include focus-ring(var(--shadow-field));
+  }
+}
+
+.search__icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--color-ink);
+}
+
+.search__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.search__label {
+  overflow: hidden;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search__sub {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search__send {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: space(1.5);
+  border-radius: var(--radius-send);
+  background: var(--color-black);
+  color: var(--color-white);
+  transition: transform .4s var(--out);
+
+  &:hover {
+    transform: scale(1.1) rotate(-8deg);
+  }
+}
+
+.search__send-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.search__popover {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + #{space(2.5)});
+  padding: space(4.5);
+  border-radius: var(--radius-popover);
+  background: var(--color-white);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-popover);
+  animation: pop-drop .45s var(--out);
+}
+
+@keyframes pop-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.search__popover--destination {
+  left: 0;
+  width: min(320px, 100%);
+}
+
+.search__popover--dates {
+  left: 31%;
+  padding: space(3.5) space(3.5) space(3);
+}
+
+.search__popover--travellers {
+  right: 0;
+  width: min(330px, 100%);
+}
+
+.search__places {
+  display: flex;
+  flex-direction: column;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.search__place {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: space(2.5) space(3);
+  border-radius: var(--radius-photo);
+  font-size: 15px;
+  text-align: left;
+  transition: background-color .2s;
+
+  &:hover {
+    background: var(--color-place-hover);
+  }
+
+  &[aria-pressed="true"] {
+    font-weight: 600;
+  }
+
+  @include focus-ring-inset;
+}
+
+.search__clear {
+  display: block;
+  margin: space(1) auto 0;
+  padding: space(1.5) space(2.5);
+  font-size: 13.5px;
+  color: var(--color-ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.search__done {
+  display: block;
+  width: 100%;
+  margin-top: space(4.5);
+  padding: space(2.75);
+  border-radius: var(--radius-card);
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+@include below-tablet {
+  .search__label {
+    font-size: 18px;
+  }
+
+  .search__field {
+    padding: 0 space(3);
+    gap: space(2.5);
+  }
+}
+
+@include below-phone {
+  .search__bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: space(1);
+    height: auto;
+    padding: space(2);
+    border-radius: var(--radius-search-sm);
+  }
+
+  .search__field {
+    height: 60px;
+    padding: 0 space(2.5);
+    gap: space(2);
+  }
+
+  .search__label {
+    font-size: 16px;
+  }
+
+  .search__sub {
+    font-size: 12px;
+  }
+
+  .search__send {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: space(2);
+    width: 100%;
+    height: 46px;
+    margin: space(1) 0 0;
+    border-radius: var(--radius-field);
+
+    &:hover {
+      transform: none;
+    }
+  }
+
+  .search__send-label {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .search__popover {
+    left: 0 !important;
+    right: 0 !important;
+    width: auto !important;
+  }
+
+  .search__popover--dates {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@include reduced-motion {
+  .search__popover {
+    animation: none !important;
+  }
+}

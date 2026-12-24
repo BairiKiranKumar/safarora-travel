@@ -1,0 +1,77 @@
+@use "../utils" as *;
+
+.how {
+  padding: clamp(90px, 11vw, 160px) var(--page-pad) 0;
+}
+
+.how__panel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(36px, 5vw, 72px);
+  border-radius: var(--radius-feature);
+  background: radial-gradient(120% 140% at 100% 0%, var(--color-panel-top) 0%, var(--color-panel-mid) 55%, var(--color-ink) 100%);
+  color: var(--color-white);
+}
+
+.how__head .eyebrow {
+  color: fade(white, .78);
+}
+
+.how__heading {
+  max-width: 18ch;
+  margin-top: space(3.5);
+  font-size: clamp(30px, 3.2vw, 48px);
+  line-height: 1.08;
+}
+
+.how__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
+  margin-top: clamp(36px, 4.5vw, 64px);
+}
+
+.how__step {
+  position: relative;
+  padding-top: space(6.5);
+  border-top: 1px solid fade(white, .22);
+}
+
+.how__num {
+  position: absolute;
+  top: space(4.5);
+  right: 0;
+  font-size: clamp(44px, 4.6vw, 70px);
+  line-height: 1;
+  color: fade(white, .14);
+}
+
+.how__icon {
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+}
+
+.how__step-title {
+  margin-top: space(4.5);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.how__step-text {
+  margin-top: space(2);
+  max-width: 34ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: fade(white, .78);
+}
+
+.how__cta {
+  margin-top: clamp(32px, 4vw, 52px);
+}
+
+@include below-tablet {
+  .how__steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,36 @@
+@use "../utils" as *;
+
+html {
+  background-color: var(--color-peach) !important;
+  scroll-padding-top: 90px;
+}
+
+body {
+  overflow-x: hidden;
+  background: linear-gradient(
+    180deg,
+    var(--color-peach) 0,
+    var(--color-peach) 115vh,
+    var(--color-peach-mid) 175vh,
+    var(--color-peach-light) 100%
+  );
+  background-color: var(--color-peach-light) !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: space(2.5);
+  left: space(2.5);
+  z-index: 100;
+  padding: space(2.5) space(4);
+  border-radius: var(--radius-photo);
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-size: 14px;
+  transform: translateY(-160%);
+  transition: transform .3s var(--out);
+
+  &:focus {
+    transform: none;
+  }
+}

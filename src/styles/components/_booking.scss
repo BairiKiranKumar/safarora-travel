@@ -1,0 +1,90 @@
+@use "../utils" as *;
+
+.booking {
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+  margin-top: space(6.5);
+  padding: space(5.5);
+  border-radius: var(--radius-popover);
+  background: var(--color-white);
+  box-shadow: var(--shadow-booking);
+}
+
+.booking__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: space(1) space(1.5);
+}
+
+.booking__amount {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.booking__unit {
+  font-size: 14px;
+  color: var(--color-ink-muted);
+}
+
+.booking__sample {
+  margin-left: auto;
+  padding: space(.75) space(2.25);
+  border-radius: var(--radius-pill);
+  background: var(--color-sample);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.booking__dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: var(--radius-card);
+  background: var(--color-booking-ground);
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: space(.5);
+    padding: space(3) space(4);
+  }
+
+  > div + div {
+    border-left: 1px solid fade(ink, .08);
+  }
+}
+
+.booking__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.booking__value {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.booking__enquire {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: space(2);
+  height: 50px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 15.5px;
+  font-weight: 600;
+  transition: background-color .3s var(--out), transform .3s var(--out);
+
+  &:hover {
+    background: var(--accent-hover);
+  }
+
+  &:active {
+    transform: scale(.98);
+  }
+}

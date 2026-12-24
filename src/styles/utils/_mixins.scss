@@ -1,0 +1,36 @@
+@use "sass:list";
+@use "variables" as *;
+
+@mixin below-tablet {
+  @media (max-width: $tablet-max) {
+    @content;
+  }
+}
+
+@mixin below-phone {
+  @media (max-width: $phone-max) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin focus-ring($shadow...) {
+  &:focus-visible {
+    @if list.length($shadow) > 0 {
+      box-shadow: var(--focus-ring), $shadow;
+    } @else {
+      box-shadow: var(--focus-ring);
+    }
+  }
+}
+
+@mixin focus-ring-inset {
+  &:focus-visible {
+    box-shadow: var(--focus-ring-inset);
+  }
+}
