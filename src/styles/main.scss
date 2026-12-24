@@ -8,6 +8,7 @@
   @include meta.load-css("base/reset");
   @include meta.load-css("base/typography");
   @include meta.load-css("base/focus");
+  @include meta.load-css("base/browser");
 }
 
 @layer components {
@@ -17,7 +18,7 @@
   @include meta.load-css("layout/mobile-bar");
 
   @include meta.load-css("components/eyebrow");
-  @include meta.load-css("components/pill-button");
+  @include meta.load-css("components/buttons");
   @include meta.load-css("components/cursor");
   @include meta.load-css("components/reveal");
   @include meta.load-css("components/search");

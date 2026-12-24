@@ -9,8 +9,6 @@ import {
   RiCarLine,
   RiCheckLine,
   RiCloseLine,
-  RiHeartFill,
-  RiHeartLine,
   RiHotelBedLine,
   RiPassportLine,
   RiPlaneLine,
@@ -25,6 +23,7 @@ import type { TravelPackage } from "@/brands/types";
 import { Modal } from "@/components/base/modal/modal";
 import { objectPosition } from "@/content/image-types";
 import { formatRupees, monogram, packageTypeLabel, shortDate, tripLength } from "@/lib/format";
+import { HeartButton, PillButton, RoundButton } from "./buttons";
 import { PackageCard } from "./package-card";
 import { useSite } from "./site-context";
 import { Footer } from "./sections";
@@ -114,16 +113,7 @@ export const PackageDetail = forwardRef<
                   style={{ objectPosition: objectPosition(main) }}
                 />
               </button>
-              <button
-                type="button"
-                className="card__heart detail__heart"
-                data-liked={isLiked}
-                aria-pressed={isLiked}
-                aria-label={`Save ${pkg.title}`}
-                onClick={() => toggleLiked(pkg.slug)}
-              >
-                {isLiked ? <RiHeartFill className="size-4" aria-hidden /> : <RiHeartLine className="size-4" aria-hidden />}
-              </button>
+              <HeartButton className="detail__heart" liked={isLiked} label={`Save ${pkg.title}`} onClick={() => toggleLiked(pkg.slug)} />
             </div>
             {thumbs.length ? (
               <div className="detail__thumbs detail-rise" style={rise()}>
@@ -191,9 +181,10 @@ export const PackageDetail = forwardRef<
                 max={30}
                 onChange={(value) => setSearch({ adults: Math.max(1, value - search.children), travellersSet: true })}
               />
-              <button
-                type="button"
-                className="booking__enquire"
+              <PillButton
+                block
+                size="large"
+                icon={RiWhatsappLine}
                 onClick={() =>
                   openEnquiry({
                     destination: `${pkg.title} (${tripLength(pkg.days, pkg.nights)})`,
@@ -204,8 +195,8 @@ export const PackageDetail = forwardRef<
                   })
                 }
               >
-                <RiWhatsappLine className="size-5" aria-hidden /> Enquire on WhatsApp
-              </button>
+                Enquire on WhatsApp
+              </PillButton>
             </div>
 
             <h2 className="detail__subhead font-display detail-rise" style={rise()}>
@@ -299,18 +290,12 @@ function Gallery({ keys, index, onIndex, onClose }: { keys: string[]; index: num
         <img src={img.large.src} width={img.large.width} height={img.large.height} alt={img.alt} />
       </div>
       <div className="gallery__bar">
-        <button type="button" className="stepper__button" aria-label="Previous photo" onClick={() => go(-1)} disabled={keys.length < 2}>
-          <RiArrowLeftSLine className="size-5" aria-hidden />
-        </button>
+        <RoundButton icon={RiArrowLeftSLine} iconSize="medium" aria-label="Previous photo" onClick={() => go(-1)} disabled={keys.length < 2} />
         <p className="gallery__count" aria-live="polite">
           {index + 1} of {keys.length}
         </p>
-        <button type="button" className="stepper__button" aria-label="Next photo" onClick={() => go(1)} disabled={keys.length < 2}>
-          <RiArrowRightSLine className="size-5" aria-hidden />
-        </button>
-        <button type="button" className="stepper__button ms-auto" aria-label="Close photos" onClick={onClose}>
-          <RiCloseLine className="size-5" aria-hidden />
-        </button>
+        <RoundButton icon={RiArrowRightSLine} iconSize="medium" aria-label="Next photo" onClick={() => go(1)} disabled={keys.length < 2} />
+        <RoundButton icon={RiCloseLine} iconSize="medium" className="ms-auto" aria-label="Close photos" onClick={onClose} />
       </div>
     </div>
   );

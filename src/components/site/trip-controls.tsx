@@ -3,6 +3,7 @@
 import { RiAddLine, RiSubtractLine } from "@remixicon/react";
 import { getLocalTimeZone, today } from "@internationalized/date";
 import { DateRangeCalendar } from "@/components/base/date-picker/date-calendar";
+import { RoundButton } from "./buttons";
 import { useSite, type DateRange } from "./site-context";
 
 export function Stepper({
@@ -27,15 +28,11 @@ export function Stepper({
         {hint ? <span className="stepper__hint">{hint}</span> : null}
       </div>
       <div className="stepper__controls" role="group" aria-label={label}>
-        <button type="button" className="stepper__button" aria-label={`Fewer ${label.toLowerCase()}`} disabled={value <= min} onClick={() => onChange(value - 1)}>
-          <RiSubtractLine className="size-4" aria-hidden />
-        </button>
+        <RoundButton icon={RiSubtractLine} aria-label={`Fewer ${label.toLowerCase()}`} disabled={value <= min} onClick={() => onChange(value - 1)} />
         <output className="stepper__value" aria-live="polite">
           {value}
         </output>
-        <button type="button" className="stepper__button" aria-label={`More ${label.toLowerCase()}`} disabled={value >= max} onClick={() => onChange(value + 1)}>
-          <RiAddLine className="size-4" aria-hidden />
-        </button>
+        <RoundButton icon={RiAddLine} aria-label={`More ${label.toLowerCase()}`} disabled={value >= max} onClick={() => onChange(value + 1)} />
       </div>
     </div>
   );

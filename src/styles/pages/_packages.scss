@@ -42,14 +42,6 @@
   margin: space(-2) 0 space(5);
 }
 
-.stays__clear {
-  padding: space(1) space(1.5);
-  font-size: 13px;
-  color: var(--color-ink-muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .stays__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

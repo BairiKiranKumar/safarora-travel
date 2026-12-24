@@ -26,26 +26,6 @@
   gap: space(3);
 }
 
-.stepper__button {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid fade(ink, .28);
-  border-radius: 50%;
-  color: var(--color-ink);
-  transition: border-color .2s, background-color .2s;
-
-  &:hover:not(:disabled) {
-    border-color: var(--color-ink);
-    background: fade(ink, .04);
-  }
-
-  &:disabled {
-    opacity: .35;
-  }
-}
-
 .stepper__value {
   min-width: 20px;
   font-size: 15px;

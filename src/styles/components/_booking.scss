@@ -66,25 +66,3 @@
   font-size: 15px;
   font-weight: 500;
 }
-
-.booking__enquire {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: space(2);
-  height: 50px;
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 15.5px;
-  font-weight: 600;
-  transition: background-color .3s var(--out), transform .3s var(--out);
-
-  &:hover {
-    background: var(--accent-hover);
-  }
-
-  &:active {
-    transform: scale(.98);
-  }
-}

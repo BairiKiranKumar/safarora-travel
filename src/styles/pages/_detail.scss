@@ -116,6 +116,8 @@
 }
 
 .detail__heart {
+  position: absolute;
+  z-index: 2;
   top: space(3.5);
   right: space(3.5);
 }

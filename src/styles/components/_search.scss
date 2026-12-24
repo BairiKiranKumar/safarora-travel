@@ -91,6 +91,10 @@
   &:hover {
     transform: scale(1.1) rotate(-8deg);
   }
+
+  &:active {
+    transform: scale(.94);
+  }
 }
 
 .search__send-label {
@@ -168,11 +172,6 @@
 .search__clear {
   display: block;
   margin: space(1) auto 0;
-  padding: space(1.5) space(2.5);
-  font-size: 13.5px;
-  color: var(--color-ink-muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .search__done {
@@ -185,6 +184,15 @@
   color: var(--color-white);
   font-size: 14.5px;
   font-weight: 600;
+  transition: background-color .2s, transform .2s var(--out);
+
+  &:hover {
+    background: var(--color-mauve);
+  }
+
+  &:active {
+    transform: scale(.98);
+  }
 }
 
 @include below-tablet {

@@ -6,6 +6,7 @@ import type { Brand, TravelPackage } from "@/brands/types";
 import type { ImageEntry } from "@/content/image-types";
 import { objectPosition } from "@/content/image-types";
 import { easeInOutCubic, useReducedMotion } from "@/lib/hooks";
+import { PillButton } from "./buttons";
 import { Cursor } from "./cursor";
 import { EnquiryDialog } from "./enquiry-dialog";
 import { EnquiryForm } from "./enquiry-form";
@@ -274,9 +275,9 @@ function Site({ brand, images, cloud, basePath, initialSlug }: { brand: Brand; i
       </main>
 
       <div className="wa-bar" data-visible={barVisible && !detailOpen} aria-hidden={!(barVisible && !detailOpen)}>
-        <button type="button" className="site-pill-button w-full justify-center" tabIndex={barVisible && !detailOpen ? 0 : -1} onClick={() => openEnquiry(searchDetails(search))}>
-          <RiWhatsappLine className="size-5" aria-hidden /> Enquire on WhatsApp
-        </button>
+        <PillButton block icon={RiWhatsappLine} tabIndex={barVisible && !detailOpen ? 0 : -1} onClick={() => openEnquiry(searchDetails(search))}>
+          Enquire on WhatsApp
+        </PillButton>
       </div>
 
       {detail && detailPkg ? (

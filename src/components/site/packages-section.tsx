@@ -5,6 +5,7 @@ import { RiCloseLine } from "@remixicon/react";
 import type { TravelPackage } from "@/brands/types";
 import { budgetOptions, filterPackages, typesIn } from "@/lib/filters";
 import { packageTypeLabel, shortDate } from "@/lib/format";
+import { ChipButton, OutlineButton, PillButton, TagButton, TextButton } from "./buttons";
 import { PackageCard } from "./package-card";
 import { searchDetails, useSite } from "./site-context";
 
@@ -45,35 +46,25 @@ export const PackagesSection = forwardRef<
           </p>
         </div>
         {active.length ? (
-          <button type="button" className="see-all" onClick={clearAll}>
-            See all
-          </button>
+          <OutlineButton onClick={clearAll}>See all</OutlineButton>
         ) : (
-          <button type="button" className="see-all" onClick={onCustomTrip}>
-            Custom trip
-          </button>
+          <OutlineButton onClick={onCustomTrip}>Custom trip</OutlineButton>
         )}
       </div>
 
       <div className="stays__filters">
         <div className="filter-group" role="group" aria-label="Trip type">
           {(["all", ...types] as const).map((type) => (
-            <button key={type} type="button" className="filter-chip" aria-pressed={filters.type === type} onClick={() => setFilters({ type })}>
+            <ChipButton key={type} pressed={filters.type === type} onClick={() => setFilters({ type })}>
               {type === "all" ? "All trips" : packageTypeLabel[type]}
-            </button>
+            </ChipButton>
           ))}
         </div>
         <div className="filter-group" role="group" aria-label="Budget per person">
           {budgetOptions.map((option) => (
-            <button
-              key={option.value}
-              type="button"
-              className="filter-chip"
-              aria-pressed={filters.budget === option.value}
-              onClick={() => setFilters({ budget: option.value })}
-            >
+            <ChipButton key={option.value} pressed={filters.budget === option.value} onClick={() => setFilters({ budget: option.value })}>
               {option.label}
-            </button>
+            </ChipButton>
           ))}
         </div>
       </div>
@@ -85,14 +76,11 @@ export const PackagesSection = forwardRef<
       {active.length ? (
         <div className="stays__active" aria-label="Active filters">
           {active.map((item) => (
-            <button key={item.key} type="button" className="active-chip" onClick={item.clear} aria-label={`Remove filter ${item.label}`}>
+            <TagButton key={item.key} icon={RiCloseLine} onClick={item.clear} aria-label={`Remove filter ${item.label}`}>
               {item.label}
-              <RiCloseLine className="size-3.5" aria-hidden />
-            </button>
+            </TagButton>
           ))}
-          <button type="button" className="stays__clear" onClick={clearAll}>
-            Clear all
-          </button>
+          <TextButton onClick={clearAll}>Clear all</TextButton>
         </div>
       ) : null}
 
@@ -109,12 +97,8 @@ export const PackagesSection = forwardRef<
             No sample package fits these choices. {brand.name} can plan a custom trip around your dates, destination and budget.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <button type="button" className="site-pill-button" onClick={() => openEnquiry({ ...searchDetails(search), note: "Looking for a custom trip" })}>
-              Ask for a custom trip
-            </button>
-            <button type="button" className="see-all" onClick={clearAll}>
-              Clear filters
-            </button>
+            <PillButton onClick={() => openEnquiry({ ...searchDetails(search), note: "Looking for a custom trip" })}>Ask for a custom trip</PillButton>
+            <OutlineButton onClick={clearAll}>Clear filters</OutlineButton>
           </div>
         </div>
       )}

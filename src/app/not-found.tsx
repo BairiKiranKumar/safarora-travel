@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { pillButtonClassName } from "@/components/site/buttons";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -12,7 +13,7 @@ export default function NotFound() {
       <p className="eyebrow">Error 404</p>
       <h1>This page has wandered off.</h1>
       <p>The link may be old or mistyped. Check the address, or start again from the home page.</p>
-      <Link className="site-pill-button" href="/">
+      <Link className={pillButtonClassName()} href="/">
         Back to the home page
       </Link>
     </main>

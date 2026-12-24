@@ -3,7 +3,10 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ComponentType, ReactNode } from "react";
 import { RiCalendarLine, RiCheckLine, RiGroupLine, RiMapPinLine, RiSendPlaneFill } from "@remixicon/react";
+import { ScrollFade, useScrollFade } from "@/components/foundations/scroll-fade/scroll-fade";
 import { shortDate } from "@/lib/format";
+import { cx } from "@/utils/cx";
+import { TextButton } from "./buttons";
 import { useSite } from "./site-context";
 import { TravellerSteppers, TripCalendar } from "./trip-controls";
 
@@ -54,7 +57,7 @@ function Field({
 
 function Popover({ id, label, className, children }: { id: string; label: string; className: string; children: ReactNode }) {
   return (
-    <div id={id} role="dialog" aria-label={label} className={`search__popover ${className}`}>
+    <div id={id} role="dialog" aria-label={label} className={cx("search__popover", className)}>
       {children}
     </div>
   );
@@ -66,6 +69,7 @@ export function SearchBar({ onSubmit }: { onSubmit: () => void }) {
   const [touched, setTouched] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const popId = useId();
+  const placesFade = useScrollFade();
 
   const places = useMemo(() => Array.from(new Set(brand.packages.map((p) => p.place))), [brand.packages]);
 
@@ -92,6 +96,7 @@ export function SearchBar({ onSubmit }: { onSubmit: () => void }) {
 
   const open = (next: Panel) => {
     setTouched(true);
+    placesFade.reset();
     setPanel((current) => (current === next ? null : next));
   };
 
@@ -165,28 +170,31 @@ export function SearchBar({ onSubmit }: { onSubmit: () => void }) {
 
       {panel === "destination" ? (
         <Popover id={`${popId}-destination`} label="Choose a destination" className="search__popover--destination">
-          <ul className="search__places">
-            {[null, ...places].map((place) => {
-              const selected = search.place === place;
-              return (
-                <li key={place ?? "any"}>
-                  <button
-                    type="button"
-                    className="search__place"
-                    aria-pressed={selected}
-                    autoFocus={selected}
-                    onClick={() => {
-                      setSearch({ place });
-                      setPanel("dates");
-                    }}
-                  >
-                    <span>{place ?? "Any destination"}</span>
-                    {selected ? <RiCheckLine className="size-4" aria-hidden /> : null}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+          <div className="relative">
+            <ul className="search__places" onScroll={placesFade.onScroll}>
+              {[null, ...places].map((place) => {
+                const selected = search.place === place;
+                return (
+                  <li key={place ?? "any"}>
+                    <button
+                      type="button"
+                      className="search__place"
+                      aria-pressed={selected}
+                      autoFocus={selected}
+                      onClick={() => {
+                        setSearch({ place });
+                        setPanel("dates");
+                      }}
+                    >
+                      <span>{place ?? "Any destination"}</span>
+                      {selected ? <RiCheckLine className="size-4" aria-hidden /> : null}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            <ScrollFade progress={placesFade.progress} />
+          </div>
         </Popover>
       ) : null}
 
@@ -194,9 +202,9 @@ export function SearchBar({ onSubmit }: { onSubmit: () => void }) {
         <Popover id={`${popId}-dates`} label="Choose travel dates" className="search__popover--dates">
           <TripCalendar autoFocus onComplete={() => setPanel("travellers")} />
           {search.range || search.anchor ? (
-            <button type="button" className="search__clear" onClick={() => setSearch({ range: null, anchor: null })}>
+            <TextButton className="search__clear" onClick={() => setSearch({ range: null, anchor: null })}>
               Clear dates
-            </button>
+            </TextButton>
           ) : null}
         </Popover>
       ) : null}

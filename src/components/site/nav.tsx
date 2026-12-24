@@ -5,6 +5,7 @@ import { RiMenuLine, RiWhatsappLine } from "@remixicon/react";
 import { Drawer, DrawerBody, DrawerHeader } from "@/components/base/drawer/drawer";
 import { monogram } from "@/lib/format";
 import { useScrolledPast } from "@/lib/hooks";
+import { PillButton } from "./buttons";
 import { useSite } from "./site-context";
 
 const LINKS = [
@@ -79,16 +80,17 @@ export function Nav({ forceSolid, onHome, onSection }: { forceSolid: boolean; on
               </a>
             ))}
           </nav>
-          <button
-            type="button"
-            className="site-pill-button mt-6 w-full justify-center"
+          <PillButton
+            block
+            icon={RiWhatsappLine}
+            className="mt-6"
             onClick={() => {
               setMenuOpen(false);
               openEnquiry();
             }}
           >
-            <RiWhatsappLine className="size-5" aria-hidden /> Enquire on WhatsApp
-          </button>
+            Enquire on WhatsApp
+          </PillButton>
         </DrawerBody>
       </Drawer>
     </header>

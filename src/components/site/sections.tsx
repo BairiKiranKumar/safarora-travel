@@ -3,6 +3,7 @@
 import type { CSSProperties } from "react";
 import { RiChat3Line, RiCompass3Line, RiFlightTakeoffLine, RiMapPinLine, RiPlaneLine, RiRouteLine, RiUserSmileLine, RiWhatsappLine } from "@remixicon/react";
 import { objectPosition } from "@/content/image-types";
+import { PillButton } from "./buttons";
 import { useSite } from "./site-context";
 
 const SERVICE_ICONS = [RiChat3Line, RiPlaneLine, RiUserSmileLine];
@@ -83,9 +84,9 @@ export function HowSection() {
             </li>
           ))}
         </ol>
-        <button type="button" className="site-pill-button how__cta" onClick={() => openEnquiry()}>
-          <RiWhatsappLine className="size-5" aria-hidden /> Start on WhatsApp
-        </button>
+        <PillButton icon={RiWhatsappLine} className="how__cta" onClick={() => openEnquiry()}>
+          Start on WhatsApp
+        </PillButton>
       </div>
     </section>
   );

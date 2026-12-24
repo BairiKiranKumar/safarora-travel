@@ -80,34 +80,9 @@
   z-index: 2;
   top: space(3);
   right: space(3);
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--color-white);
-  color: var(--color-ink);
-  box-shadow: var(--shadow-heart);
-  transition: transform .35s var(--out);
 
   .card:hover & {
     transform: translateY(-6px);
-  }
-
-  &[data-liked="true"] {
-    color: var(--color-heart);
-  }
-
-  &[data-liked="true"] svg {
-    animation: heart-pop .45s var(--out);
-  }
-
-  @include focus-ring(var(--shadow-heart));
-}
-
-@keyframes heart-pop {
-  40% {
-    transform: scale(1.35);
   }
 }
 
@@ -167,10 +142,6 @@
 }
 
 @include reduced-motion {
-  .card__heart[data-liked="true"] svg {
-    animation: none !important;
-  }
-
   .card__link,
   .card__photo {
     transition: none;

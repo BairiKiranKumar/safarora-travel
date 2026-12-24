@@ -109,6 +109,11 @@
   padding: space(1.25) space(1.25) space(1.25) space(2.5);
   border: 1.5px solid currentColor;
   border-radius: var(--radius-tab);
+  transition: transform .2s var(--out);
+
+  &:active {
+    transform: scale(.96);
+  }
 }
 
 .site-nav__monogram {

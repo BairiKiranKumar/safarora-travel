@@ -6,6 +6,7 @@ import { Input } from "@/components/base/input/input";
 import { Textarea } from "@/components/base/textarea/textarea";
 import { objectPosition } from "@/content/image-types";
 import { shortDate } from "@/lib/format";
+import { PillButton } from "./buttons";
 import { useSite } from "./site-context";
 import { Stepper, TripCalendar } from "./trip-controls";
 
@@ -153,9 +154,9 @@ export function EnquiryForm({ prefillRef }: { prefillRef: React.RefObject<((dest
 
         <Textarea label="Note (optional)" value={note} onChange={setNote} placeholder="Food preferences, a birthday, anything we should know" />
 
-        <button type="submit" className="site-pill-button enquire__submit">
-          <RiWhatsappLine className="size-5" aria-hidden /> Preview WhatsApp message
-        </button>
+        <PillButton type="submit" icon={RiWhatsappLine} className="enquire__submit">
+          Preview WhatsApp message
+        </PillButton>
       </form>
     </section>
   );

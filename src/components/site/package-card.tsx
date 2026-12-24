@@ -1,10 +1,11 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { RiHeartFill, RiHeartLine, RiMapPinLine } from "@remixicon/react";
+import { RiMapPinLine } from "@remixicon/react";
 import type { TravelPackage } from "@/brands/types";
 import { objectPosition } from "@/content/image-types";
 import { formatRupees, tripLength } from "@/lib/format";
+import { HeartButton } from "./buttons";
 import { useSite } from "./site-context";
 
 export function PackageCard({
@@ -62,16 +63,7 @@ export function PackageCard({
           <span className="card__length">{tripLength(pkg.days, pkg.nights)}</span>
         </span>
       </a>
-      <button
-        type="button"
-        className="card__heart"
-        data-liked={isLiked}
-        aria-pressed={isLiked}
-        aria-label={`Save ${pkg.title}`}
-        onClick={() => toggleLiked(pkg.slug)}
-      >
-        {isLiked ? <RiHeartFill className="size-4" aria-hidden /> : <RiHeartLine className="size-4" aria-hidden />}
-      </button>
+      <HeartButton className="card__heart" liked={isLiked} label={`Save ${pkg.title}`} onClick={() => toggleLiked(pkg.slug)} />
     </article>
   );
 }

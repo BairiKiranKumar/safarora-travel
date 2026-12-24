@@ -1,59 +1,9 @@
 @use "../utils" as *;
 
-.see-all {
-  flex: none;
-  padding: space(2) space(4.5);
-  border: 1.4px solid var(--color-ink);
-  border-radius: var(--radius-chip);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--color-ink);
-  transition: background-color .3s var(--out), color .3s var(--out);
-
-  &:hover {
-    background: var(--color-ink);
-    color: var(--color-white);
-  }
-}
-
 .filter-group {
   display: flex;
   flex-wrap: wrap;
   gap: space(1.5);
-}
-
-.filter-chip {
-  padding: space(1.5) space(3.25);
-  border: 1px solid fade(ink, .2);
-  border-radius: var(--radius-pill);
-  font-size: 13px;
-  color: var(--color-ink);
-  transition: background-color .25s, color .25s, border-color .25s;
-
-  &:hover {
-    border-color: var(--color-ink);
-  }
-
-  &[aria-pressed="true"] {
-    border-color: var(--color-ink);
-    background: var(--color-ink);
-    color: var(--color-white);
-  }
-}
-
-.active-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: space(1.5);
-  padding: space(1.25) space(2.5) space(1.25) space(3);
-  border-radius: var(--radius-pill);
-  background: fade(white, .7);
-  font-size: 13px;
-  font-weight: 500;
-
-  &:hover {
-    background: var(--color-white);
-  }
 }
 
 @include below-phone {
@@ -65,9 +15,13 @@
     margin: space(-.75) calc(var(--page-pad) * -1);
     padding: space(1.25) var(--page-pad);
     scrollbar-width: none;
-  }
 
-  .filter-chip {
-    flex: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .site-chip {
+      flex: none;
+    }
   }
 }

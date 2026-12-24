@@ -1,0 +1,36 @@
+@use "../utils" as *;
+
+html {
+  scrollbar-color: fade(ink, .32) transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: var(--radius-pill);
+    background: fade(ink, .32) padding-box;
+  }
+}
+
+::selection {
+  background: var(--color-mauve);
+  color: var(--color-white);
+}
+
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-text-primary);
+  box-shadow: inset 0 0 0 100px var(--color-background-tertiary-default);
+  caret-color: var(--color-text-primary);
+  transition: background-color 600000s 0s;
+}

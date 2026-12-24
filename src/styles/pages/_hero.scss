@@ -362,10 +362,14 @@
   backdrop-filter: blur(6px);
   color: var(--color-ink);
   box-shadow: var(--shadow-pause);
-  transition: background-color .3s;
+  transition: background-color .3s, transform .2s var(--out);
 
   &:hover {
     background: var(--color-white);
+  }
+
+  &:active {
+    transform: scale(.92);
   }
 
   @include focus-ring(var(--shadow-pause));
