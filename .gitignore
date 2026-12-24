@@ -43,3 +43,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private agency pitches: never commit client contact details
+/src/brands/pitches/
+/public/og/go-global.jpg
+/public/og/indian-tours.jpg
+/public/og/mannu.jpg
+/public/og/vibin.jpg

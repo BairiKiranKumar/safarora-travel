@@ -3,15 +3,12 @@ import type { Metadata } from "next";
 import type { ImageEntry } from "@/content/image-types";
 import { cloud as rawCloud, images } from "@/content/images";
 import { withBasePath } from "@/lib/paths";
-import { goGlobal } from "./pitches/go-global";
-import { indianTours } from "./pitches/indian-tours";
-import { mannu } from "./pitches/mannu";
-import { vibin } from "./pitches/vibin";
 import { safarora } from "./safarora";
 import type { Brand, TravelPackage } from "./types";
 import { assertValidConfigs } from "./validate";
 
-const pitches: Brand[] = [vibin, goGlobal, mannu, indianTours];
+// Add your own agency brands here. Keep real client details out of public repos.
+const pitches: Brand[] = [];
 
 assertValidConfigs([safarora, ...pitches], new Set(Object.keys(images)));
 
@@ -27,10 +24,6 @@ function prefixEntry(entry: ImageEntry): ImageEntry {
 export const siteCloud = prefixEntry(rawCloud);
 
 export const demoBrand = safarora;
-
-export const pitchIds = () => pitches.map((b) => b.pitchId as string);
-
-export const brandByPitchId = (pitchId: string) => pitches.find((b) => b.pitchId === pitchId);
 
 export const basePathFor = (brand: Brand) =>
   brand.kind === "pitch" ? withBasePath(`/for/${brand.pitchId}/`) : withBasePath("/");

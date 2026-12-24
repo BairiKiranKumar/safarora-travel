@@ -1,7 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import sharp from "sharp";
 
-const AGENCY = "/for/vibin-k7m2q9/";
 const PACKAGE = "/packages/thailand-island-escape/";
 
 async function pixels(page: Page, clip: { x: number; y: number; width: number; height: number }) {
@@ -17,7 +16,7 @@ function changed(a: Buffer, b: Buffer) {
   return count;
 }
 
-const PAGES = ["/", PACKAGE, AGENCY];
+const PAGES = ["/", PACKAGE];
 
 test.describe("no sideways scroll", () => {
   test.use({ reducedMotion: "reduce" });
@@ -68,7 +67,7 @@ test.describe("minimum text size", () => {
   ] as const) {
     test(`text meets the minimums at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
-      for (const url of [...PAGES, "/for/not-a-page/"]) {
+      for (const url of [...PAGES, "/not-a-page/"]) {
         await page.goto(url);
         await page.waitForLoadState("networkidle");
         const result = await page.evaluate(() => {
@@ -145,7 +144,6 @@ test.describe("keyboard focus", () => {
   for (const [url, stops] of [
     ["/", 70],
     [PACKAGE, 30],
-    [AGENCY, 40],
   ] as const) {
     test(`every tab stop shows a visible focus ring on ${url}`, async ({ page }) => {
       test.setTimeout(180_000);

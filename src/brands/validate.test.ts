@@ -1,15 +1,26 @@
 import { describe, expect, it } from "vitest";
 import { contrastRatio } from "@/lib/contrast";
 import { catalog } from "./catalog";
-import { goGlobal } from "./pitches/go-global";
-import { indianTours } from "./pitches/indian-tours";
-import { mannu } from "./pitches/mannu";
-import { vibin } from "./pitches/vibin";
 import { safarora } from "./safarora";
 import type { Brand } from "./types";
 import { assertValidConfigs, findConfigProblems } from "./validate";
 
-const brands = [safarora, vibin, goGlobal, mannu, indianTours];
+// A made-up agency, so the agency rules stay tested without real client details.
+const agency: Brand = {
+  ...structuredClone(safarora),
+  id: "sample-agency",
+  kind: "pitch",
+  pitchId: "sample-a1b2c3",
+  name: "Sample Agency",
+  reviews: [],
+  proof: [],
+  services: [
+    { title: "Groups of any size", text: "Coaches and cars for families and teams." },
+    { title: "Custom quotes", text: "Ask for your own dates and get one quote." },
+    { title: "Easy on WhatsApp", text: "Send a message and confirm when ready." },
+  ],
+};
+const brands = [safarora, agency];
 
 function referencedImages(list: Brand[]) {
   const keys = new Set<string>();
@@ -30,10 +41,6 @@ describe("brand configs", () => {
   it("put each brand's featured packages first", () => {
     const first = (b: Brand) => b.packages.slice(0, 3).map((p) => p.slug);
     expect(first(safarora)).toEqual([catalog.thailand.slug, catalog.kashmir.slug, catalog.bali.slug]);
-    expect(first(vibin)).toEqual([catalog.turkey.slug, catalog.switzerland.slug, catalog.thailand.slug]);
-    expect(first(goGlobal)).toEqual([catalog.thailand.slug, catalog.singapore.slug, catalog.cruise.slug]);
-    expect(first(mannu)).toEqual([catalog.manali.slug, catalog.goa.slug, catalog.kerala.slug]);
-    expect(first(indianTours).map((s) => s.split("-").at(-1))).toEqual(["offsite", "tour", "pilgrimage"]);
   });
 
   it("start every brand in preview mode with no proof shown", () => {
@@ -45,7 +52,7 @@ describe("brand configs", () => {
 
   it("keep reviews to the demo brand only", () => {
     expect(safarora.reviews.length).toBeGreaterThan(0);
-    for (const b of [vibin, goGlobal, mannu, indianTours]) expect(b.reviews).toEqual([]);
+    expect(agency.reviews).toEqual([]);
   });
 
   it("mark every package price as a sample", () => {
@@ -55,16 +62,16 @@ describe("brand configs", () => {
 
 describe("validation rejects bad configs", () => {
   it("rejects duplicate ids and slugs", () => {
-    const dupe = clone(vibin);
+    const dupe = clone(agency);
     dupe.packages[1] = { ...dupe.packages[1], slug: dupe.packages[0].slug };
-    const problems = findConfigProblems([safarora, vibin, dupe], allImages);
+    const problems = findConfigProblems([safarora, agency, dupe], allImages);
     expect(problems.some((p) => p.includes("duplicate id"))).toBe(true);
     expect(problems.some((p) => p.includes("duplicate slug"))).toBe(true);
   });
 
   it("rejects phone numbers that are not E.164", () => {
-    const bad = clone(vibin);
-    bad.contact.phone = "089889 56789";
+    const bad = clone(agency);
+    bad.contact.phone = "099999 99999";
     expect(findConfigProblems([safarora, bad], allImages).join()).toContain("E.164");
   });
 
@@ -73,7 +80,7 @@ describe("validation rejects bad configs", () => {
   });
 
   it("rejects proof without a source and a check date", () => {
-    const bad = clone(mannu);
+    const bad = clone(agency);
     bad.proof = [{ label: "Google rating", value: "4.9", sourceUrl: "", checkedOn: "" }];
     expect(findConfigProblems([safarora, bad], allImages).join()).toContain("sourceUrl");
     bad.proof = [{ label: "Google rating", value: "4.9", sourceUrl: "https://example.com/listing", checkedOn: "2026-12-24" }];
@@ -81,7 +88,7 @@ describe("validation rejects bad configs", () => {
   });
 
   it("rejects numbers in service points and reviews on agency pages", () => {
-    const bad = clone(goGlobal);
+    const bad = clone(agency);
     bad.services[0] = { title: "Trusted by many", text: "Over 100 groups a year" };
     bad.reviews = [{ text: "Great", name: "Someone", trip: "Thailand" }];
     const problems = findConfigProblems([safarora, bad], allImages).join();
@@ -90,7 +97,7 @@ describe("validation rejects bad configs", () => {
   });
 
   it("rejects live mode without a WhatsApp number, prices that are not samples and wrong itineraries", () => {
-    const bad = clone(vibin);
+    const bad = clone(agency);
     bad.whatsappMode = "live";
     bad.packages[0] = { ...bad.packages[0], priceIsSample: false, itinerary: bad.packages[0].itinerary.slice(1) };
     const problems = findConfigProblems([safarora, bad], allImages).join();
@@ -100,8 +107,8 @@ describe("validation rejects bad configs", () => {
   });
 
   it("rejects malformed pitch ids and throws with every problem listed", () => {
-    const bad = clone(indianTours);
-    bad.pitchId = "indian-tours";
+    const bad = clone(agency);
+    bad.pitchId = "sample-tours";
     expect(() => assertValidConfigs([safarora, bad], allImages)).toThrow(/pitchId/);
   });
 });
@@ -115,7 +122,7 @@ describe("accent contrast", () => {
   });
 
   it("rejects an accent that white text cannot sit on", () => {
-    const bad = clone(vibin);
+    const bad = clone(agency);
     bad.onAccent = "#ffffff";
     expect(findConfigProblems([safarora, bad], allImages).join()).toContain("below 4.5:1");
   });

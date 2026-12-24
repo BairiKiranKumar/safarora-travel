@@ -1,7 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const AGENCY = "/for/vibin-k7m2q9/";
 
 function trackErrors(page: Page) {
   const errors: string[] = [];
@@ -22,7 +21,7 @@ test.describe("layout", () => {
     test(`home, detail and agency pages fit ${width}px`, async ({ page }) => {
       const errors = trackErrors(page);
       await page.setViewportSize({ width, height: width < 500 ? 844 : 900 });
-      for (const url of ["/", "/packages/thailand-island-escape/", AGENCY]) {
+      for (const url of ["/", "/packages/thailand-island-escape/"]) {
         await page.goto(url);
         await page.waitForLoadState("networkidle");
         await noSidewaysScroll(page);
@@ -139,8 +138,8 @@ test.describe("enquiry", () => {
     await expect(submit).toBeFocused();
   });
 
-  test("no WhatsApp or phone links on any brand", async ({ page }) => {
-    for (const url of ["/", AGENCY, "/for/mannu-r3w6zn/", "/for/goglobal-x4h8tp/", "/for/indiantours-b9f2kd/"]) {
+  test("no WhatsApp or phone links", async ({ page }) => {
+    for (const url of ["/", "/packages/kerala-hills-and-backwaters/"]) {
       await page.goto(url);
       expect(await page.locator('a[href*="wa.me"], a[href*="whatsapp.com"], a[href^="tel:"]').count()).toBe(0);
     }
@@ -166,21 +165,13 @@ test.describe("navigation and access", () => {
     await expect(page).toHaveURL(/#packages$/);
   });
 
-  test("agency page shows its own footer line and no reviews", async ({ page }) => {
-    await page.goto(AGENCY);
-    await expect(page.getByText("Concept prepared by Kiran for Vibin Tours. Not the official website.")).toBeVisible();
-    await expect(page.getByText("Sample review")).toHaveCount(0);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex, nofollow/);
-  });
-
   test("unknown pages show the friendly 404", async ({ page }) => {
-    const res = await page.goto("/for/not-a-page/");
+    const res = await page.goto("/not-a-page/");
     expect(res?.status()).toBe(404);
     await expect(page.getByRole("heading", { name: "This page has wandered off." })).toBeVisible();
-    expect(await page.content()).not.toMatch(/\/for\/[a-z]+-[a-z0-9]{6}/);
   });
 
-  for (const url of ["/", "/packages/kerala-hills-and-backwaters/", AGENCY]) {
+  for (const url of ["/", "/packages/kerala-hills-and-backwaters/"]) {
     test(`no serious accessibility issues on ${url}`, async ({ page }) => {
       await page.goto(url);
       await page.waitForTimeout(1500);
