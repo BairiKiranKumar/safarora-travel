@@ -25,7 +25,7 @@
 
 .how__steps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(20px, 3vw, 48px);
   margin-top: clamp(36px, 4.5vw, 64px);
 }
@@ -67,8 +67,8 @@
   margin-top: clamp(32px, 4vw, 52px);
 }
 
-@include below-tablet {
+@include from-desktop {
   .how__steps {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

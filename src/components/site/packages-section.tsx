@@ -36,7 +36,7 @@ export const PackagesSection = forwardRef<
   return (
     <section id="packages" className="stays" aria-labelledby="packages-heading">
       <div className="stays__head">
-        <div>
+        <div className="stays__intro">
           <h2 id="packages-heading" ref={headingRef} tabIndex={-1} className="stays__heading font-display">
             Recommended packages
           </h2>

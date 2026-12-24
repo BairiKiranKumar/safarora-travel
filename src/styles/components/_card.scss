@@ -2,14 +2,22 @@
 
 .card {
   position: relative;
-  aspect-ratio: 203 / 268;
+  display: grid;
+
+  &::before {
+    content: "";
+    grid-area: 1 / 1;
+    padding-top: calc(268 / 203 * 100%);
+  }
 }
 
 .card__link {
-  position: absolute;
-  inset: 0;
-  display: block;
-  overflow: hidden;
+  position: relative;
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: space(1.5);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-package);
   transition: transform .6s var(--out), box-shadow .6s var(--out);
@@ -25,6 +33,8 @@
 .card__photo-wrap {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
   background: var(--color-card-ground);
 }
 
@@ -42,17 +52,18 @@
 .card__shade {
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   background: linear-gradient(180deg, transparent 45%, #{fade(shade, .28)} 65%, #{fade(shade, .78)} 100%);
 }
 
 .card__price {
-  position: absolute;
-  top: space(3);
-  left: space(3);
+  position: relative;
   display: flex;
   flex-direction: column;
-  max-width: calc(100% - #{space(13)});
-  padding: space(1.25) space(2);
+  align-self: flex-start;
+  max-width: calc(100% - #{space(11)});
+  margin: space(2.25) 0 0 space(2.25);
+  padding: space(1) space(1.5);
   border-radius: var(--radius-tag);
   background: fade(white, .82);
   -webkit-backdrop-filter: blur(6px);
@@ -79,8 +90,8 @@
 .card__heart {
   position: absolute;
   z-index: 2;
-  top: space(3);
-  right: space(3);
+  top: space(2.25);
+  right: space(2.25);
 
   .card:hover & {
     transform: translateY(-6px);
@@ -88,11 +99,9 @@
 }
 
 .card__body {
-  position: absolute;
-  left: space(3.5);
-  right: space(3.5);
-  bottom: space(3.5);
+  position: relative;
   display: flex;
+  margin: 0 space(2.75) space(2.75);
   flex-direction: column;
   gap: space(.75);
   color: var(--color-white);
@@ -114,23 +123,20 @@
   opacity: .92;
 }
 
-@include below-phone {
+@include from-tablet {
   .card__body {
-    left: space(2.75);
-    right: space(2.75);
-    bottom: space(2.75);
+    margin: 0 space(3.5) space(3.5);
   }
 
   .card__price {
-    top: space(2.25);
-    left: space(2.25);
-    max-width: calc(100% - #{space(11)});
-    padding: space(1) space(1.5);
+    max-width: calc(100% - #{space(13)});
+    margin: space(3) 0 0 space(3);
+    padding: space(1.25) space(2);
   }
 
   .card__heart {
-    top: space(2.25);
-    right: space(2.25);
+    top: space(3);
+    right: space(3);
   }
 }
 

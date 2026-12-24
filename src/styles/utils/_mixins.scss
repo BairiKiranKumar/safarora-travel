@@ -1,14 +1,14 @@
 @use "sass:list";
 @use "variables" as *;
 
-@mixin below-tablet {
-  @media (max-width: $tablet-max) {
+@mixin from-tablet {
+  @media (min-width: $tablet-min) {
     @content;
   }
 }
 
-@mixin below-phone {
-  @media (max-width: $phone-max) {
+@mixin from-desktop {
+  @media (min-width: $desktop-min) {
     @content;
   }
 }
@@ -26,6 +26,18 @@
     } @else {
       box-shadow: var(--focus-ring);
     }
+  }
+}
+
+@mixin hit-area($pseudo: before) {
+  &::#{$pseudo} {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--target-min));
+    height: max(100%, var(--target-min));
+    transform: translate(-50%, -50%);
   }
 }
 

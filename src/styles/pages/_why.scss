@@ -2,7 +2,7 @@
 
 .why {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(32px, 6vw, 110px);
   padding: clamp(90px, 11vw, 160px) var(--page-pad) 0;
 }
@@ -29,7 +29,7 @@
 .why__list {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 
 .why__item {
@@ -67,12 +67,12 @@
   margin-bottom: space(6);
 }
 
-@include below-tablet {
+@include from-desktop {
   .why {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .why__list {
-    justify-content: flex-start;
+    justify-content: flex-end;
   }
 }

@@ -30,12 +30,19 @@
 }
 
 .site-nav__logo {
+  min-width: 0;
+  margin-block: calc((1.2em - var(--target-min)) / 2);
+  padding-block: calc((var(--target-min) - 1.2em) / 2);
+  overflow: hidden;
   @include type(title-1);
+  font-size: min(var(--text-site-title-1), 4.9vw);
   font-weight: 300;
   white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .site-nav__divider {
+  display: none;
   width: 1px;
   height: 42px;
   margin: 0 space(7);
@@ -44,6 +51,7 @@
 }
 
 .site-nav__area {
+  display: none;
   @include type(caption);
   white-space: nowrap;
 }
@@ -51,7 +59,7 @@
 .site-nav__links {
   position: absolute;
   left: 50%;
-  display: flex;
+  display: none;
   gap: space(11);
   transform: translateX(-50%);
 }
@@ -79,29 +87,44 @@
     transform: scaleX(1);
     transform-origin: left;
   }
+
+  @include hit-area;
 }
 
 .site-nav__right {
   display: flex;
   flex: none;
   align-items: center;
-  gap: space(5.5);
+  gap: space(4);
 }
 
 .site-nav__whatsapp {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: space(1.75);
+  gap: 0;
   @include type(small);
   white-space: nowrap;
 
   svg {
-    width: 17px;
-    height: 17px;
+    width: 22px;
+    height: 22px;
   }
+
+  @include hit-area;
+}
+
+.site-nav__whatsapp-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .site-nav__pill {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: space(2.5);
@@ -113,6 +136,8 @@
   &:active {
     transform: scale(.96);
   }
+
+  @include hit-area;
 }
 
 .site-nav__monogram {
@@ -133,45 +158,43 @@
   }
 }
 
-@include below-tablet {
-  .site-nav__links {
-    display: none;
-  }
-
-  .site-nav__whatsapp {
-    gap: 0;
-  }
-
-  .site-nav__whatsapp-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .site-nav__whatsapp svg {
-    width: 22px;
-    height: 22px;
-  }
-}
-
-@include below-phone {
+@include from-tablet {
   .site-nav__divider,
   .site-nav__area {
-    display: none;
+    display: block;
   }
 
   .site-nav__logo {
-    min-width: 0;
-    overflow: hidden;
-    font-size: min(var(--text-site-title-1), 4.9vw);
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    min-width: auto;
+    overflow: visible;
+    font-size: var(--text-site-title-1);
+    text-overflow: clip;
   }
 
   .site-nav__right {
-    gap: space(4);
+    gap: space(5.5);
+  }
+}
+
+@include from-desktop {
+  .site-nav__links {
+    display: flex;
+  }
+
+  .site-nav__whatsapp {
+    gap: space(1.75);
+  }
+
+  .site-nav__whatsapp-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .site-nav__whatsapp svg {
+    width: 17px;
+    height: 17px;
   }
 }

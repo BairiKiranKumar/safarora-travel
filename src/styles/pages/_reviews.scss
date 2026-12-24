@@ -21,7 +21,7 @@
 
 .reviews__list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(16px, 2.2vw, 30px);
   margin-top: space(10);
 }
@@ -37,7 +37,7 @@
 
   &:nth-child(2),
   &:nth-child(2)[data-revealed="true"] {
-    transform: translateY(28px);
+    transform: none;
   }
 }
 
@@ -61,13 +61,13 @@
   font-weight: 600;
 }
 
-@include below-tablet {
+@include from-desktop {
   .reviews__list {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .review:nth-child(2),
   .review:nth-child(2)[data-revealed="true"] {
-    transform: none;
+    transform: translateY(28px);
   }
 }

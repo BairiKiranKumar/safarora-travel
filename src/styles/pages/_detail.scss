@@ -42,6 +42,7 @@
   }
 
   a {
+    position: relative;
     text-decoration: underline;
     text-decoration-color: transparent;
     text-underline-offset: 3px;
@@ -50,6 +51,8 @@
     &:hover {
       text-decoration-color: currentColor;
     }
+
+    @include hit-area;
   }
 }
 
@@ -59,17 +62,9 @@
 
 .detail__columns {
   display: grid;
-  grid-template-columns: 1.18fr 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(28px, 4vw, 64px);
   margin-top: space(5.5);
-}
-
-@media (min-width: 1001px) {
-  .detail__left {
-    position: sticky;
-    top: 94px;
-    align-self: start;
-  }
 }
 
 .detail__main {
@@ -118,14 +113,14 @@
 .detail__heart {
   position: absolute;
   z-index: 2;
-  top: space(3.5);
-  right: space(3.5);
+  top: space(2.25);
+  right: space(2.25);
 }
 
 .detail__thumbs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: space(4);
+  gap: space(2.5);
   margin-top: space(4);
 }
 
@@ -207,7 +202,7 @@
 
 .detail__included {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: space(4) space(3.5);
   margin-top: space(3.5);
 
@@ -311,24 +306,30 @@
   will-change: left, top, width, height;
 }
 
-@include below-tablet {
-  .detail__columns {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@include below-phone {
+@include from-tablet {
   .detail__heart {
-    top: space(2.25);
-    right: space(2.25);
+    top: space(3.5);
+    right: space(3.5);
   }
 
   .detail__included {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .detail__thumbs {
-    gap: space(2.5);
+    gap: space(4);
+  }
+}
+
+@include from-desktop {
+  .detail__columns {
+    grid-template-columns: 1.18fr 1fr;
+  }
+
+  .detail__left {
+    position: sticky;
+    top: 94px;
+    align-self: start;
   }
 }
 

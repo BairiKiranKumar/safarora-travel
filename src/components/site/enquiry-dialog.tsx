@@ -67,13 +67,14 @@ export function EnquiryDialog() {
                 href={enquiry.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-9 items-center justify-center gap-1 rounded-2lg bg-(--color-ink) px-3 text-body-medium text-white"
+                className="relative inline-flex h-9 items-center justify-center gap-1 rounded-2lg bg-(--color-ink) px-3 text-body-medium text-white before:absolute before:inset-x-0 before:-inset-y-1 before:content-['']"
               >
                 <RiWhatsappLine className="size-5" aria-hidden /> Open WhatsApp
               </a>
             ) : null}
             <Button
               variant="primary"
+              className="relative before:absolute before:inset-x-0 before:-inset-y-1 before:content-['']"
               leadingIcon={copied ? RiCheckLine : RiFileCopyLine}
               onClick={async () => setCopied(await copyText(enquiry.message))}
             >

@@ -17,6 +17,127 @@ function changed(a: Buffer, b: Buffer) {
   return count;
 }
 
+const PAGES = ["/", PACKAGE, AGENCY];
+
+test.describe("no sideways scroll", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  for (const [width, height] of [
+    [320, 800],
+    [360, 800],
+    [390, 844],
+    [768, 1024],
+    [1024, 768],
+    [1440, 900],
+    [1920, 1080],
+    [844, 390],
+  ] as const) {
+    test(`pages fit ${width}x${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      for (const url of PAGES) {
+        await page.goto(url);
+        await page.waitForLoadState("networkidle");
+        const { scroll, client } = await page.evaluate(() => ({
+          scroll: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+          client: document.documentElement.clientWidth,
+        }));
+        expect(scroll, url).toBeLessThanOrEqual(client);
+      }
+    });
+  }
+
+  test("the enquiry calendar stays on screen at 320px", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const button = page.locator(".enquire__date-button").first();
+    await button.scrollIntoViewIfNeeded();
+    await button.click();
+    const box = (await page.locator(".enquire__calendar").boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(320);
+  });
+});
+
+test.describe("minimum text size", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  for (const [width, body] of [
+    [390, 16],
+    [1440, 15],
+  ] as const) {
+    test(`text meets the minimums at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      for (const url of [...PAGES, "/for/not-a-page/"]) {
+        await page.goto(url);
+        await page.waitForLoadState("networkidle");
+        const result = await page.evaluate(() => {
+          const visible = (el: Element) => {
+            for (let node: Element | null = el; node; node = node.parentElement) {
+              const cs = getComputedStyle(node);
+              if (cs.display === "none" || cs.visibility === "hidden" || node.getAttribute("aria-hidden") === "true") return false;
+              if (cs.position === "absolute" && cs.clipPath.includes("inset(50%)")) return false;
+            }
+            const r = el.getBoundingClientRect();
+            return r.width > 1 && r.height > 1;
+          };
+          const small: string[] = [];
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            const el = node.parentElement;
+            if (!el || !node.textContent?.trim() || el.closest("script, style, noscript")) continue;
+            if (!visible(el)) continue;
+            const size = parseFloat(getComputedStyle(el).fontSize);
+            if (size < 12) small.push(`${node.textContent.trim().slice(0, 30)} (${size}px)`);
+          }
+          const fields = Array.from(document.querySelectorAll("input:not([type=hidden]), textarea, select"))
+            .filter(visible)
+            .map((el) => parseFloat(getComputedStyle(el).fontSize));
+          return { body: parseFloat(getComputedStyle(document.body).fontSize), small, fields };
+        });
+        expect(result.body, url).toBeGreaterThanOrEqual(body);
+        expect(result.small, url).toEqual([]);
+        for (const size of result.fields) expect(size, url).toBeGreaterThanOrEqual(16);
+      }
+    });
+  }
+});
+
+test.describe("touch targets", () => {
+  test.use({ reducedMotion: "reduce", hasTouch: true });
+
+  test("interactive elements give at least 44 x 44px to tap on phones", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const url of PAGES) {
+      await page.goto(url);
+      await page.waitForLoadState("networkidle");
+      const small = await page.evaluate(() => {
+        const out: string[] = [];
+        const targets = document.querySelectorAll('a[href], button, input, textarea, select, [role="button"], [tabindex]:not([tabindex="-1"])');
+        for (const el of targets) {
+          const r = el.getBoundingClientRect();
+          if (r.width <= 1 || r.height <= 1) continue;
+          const cs = getComputedStyle(el);
+          if (cs.visibility === "hidden" || el.closest('[aria-hidden="true"], [inert], [role="gridcell"]')) continue;
+          if (cs.position === "absolute" && cs.clipPath.includes("inset(50%)")) continue;
+          const hit = ["::before", "::after"]
+            .map((pseudo) => getComputedStyle(el, pseudo))
+            .filter((p) => p.position === "absolute" && p.content !== "none" && p.content !== "normal")
+            .map((p) => ({ w: parseFloat(p.width) || 0, h: parseFloat(p.height) || 0 }));
+          const w = Math.max(r.width, ...hit.map((h) => h.w));
+          const h = Math.max(r.height, ...hit.map((h) => h.h));
+          if (w < 43.5 || h < 43.5) {
+            const name = (el.getAttribute("aria-label") || el.textContent || el.tagName).trim().slice(0, 30);
+            out.push(`${name} ${Math.round(w)}x${Math.round(h)}`);
+          }
+        }
+        return out;
+      });
+      expect(small, url).toEqual([]);
+    }
+  });
+});
+
 test.describe("keyboard focus", () => {
   test.describe.configure({ mode: "serial" });
   test.use({ reducedMotion: "reduce" });

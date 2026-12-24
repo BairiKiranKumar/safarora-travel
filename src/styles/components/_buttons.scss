@@ -37,6 +37,7 @@
 }
 
 .site-outline-button {
+  position: relative;
   flex: none;
   padding: space(2) space(4.5);
   border: 1.4px solid var(--color-ink);
@@ -54,9 +55,12 @@
   &:active {
     transform: scale(.97);
   }
+
+  @include hit-area;
 }
 
 .site-chip {
+  position: relative;
   padding: space(1.5) space(3.25);
   border: 1px solid fade(ink, .2);
   border-radius: var(--radius-pill);
@@ -77,9 +81,12 @@
     background: var(--color-ink);
     color: var(--color-white);
   }
+
+  @include hit-area;
 }
 
 .site-tag-button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: space(1.5);
@@ -97,9 +104,12 @@
   &:active {
     transform: scale(.97);
   }
+
+  @include hit-area;
 }
 
 .site-text-button {
+  position: relative;
   padding: space(1.5) space(2.5);
   @include type(small);
   color: var(--color-ink-muted);
@@ -114,9 +124,12 @@
   &:active {
     opacity: .7;
   }
+
+  @include hit-area;
 }
 
 .site-round-button {
+  position: relative;
   display: grid;
   flex: none;
   place-items: center;
@@ -140,9 +153,12 @@
     opacity: .35;
     cursor: not-allowed;
   }
+
+  @include hit-area;
 }
 
 .site-heart {
+  position: relative;
   display: grid;
   place-items: center;
   width: 30px;
@@ -170,6 +186,7 @@
   }
 
   @include focus-ring(var(--shadow-heart));
+  @include hit-area;
 }
 
 @keyframes heart-pop {

@@ -2,26 +2,36 @@
 
 .filter-group {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: space(1.5);
+  width: calc(100% + var(--page-pad) * 2);
+  min-width: 0;
+  overflow-x: auto;
+  margin: space(-.75) calc(var(--page-pad) * -1);
+  padding: space(1.25) var(--page-pad);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-chip {
+    flex: none;
+  }
 }
 
-@include below-phone {
+@include from-tablet {
   .filter-group {
-    width: calc(100% + var(--page-pad) * 2);
-    min-width: 0;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin: space(-.75) calc(var(--page-pad) * -1);
-    padding: space(1.25) var(--page-pad);
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
+    flex-wrap: wrap;
+    width: auto;
+    min-width: auto;
+    overflow-x: visible;
+    margin: 0;
+    padding: 0;
+    scrollbar-width: auto;
 
     .site-chip {
-      flex: none;
+      flex: 0 1 auto;
     }
   }
 }

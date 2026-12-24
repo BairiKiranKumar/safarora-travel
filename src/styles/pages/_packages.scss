@@ -3,15 +3,20 @@
 .stays {
   position: relative;
   z-index: 10;
-  margin-top: -17vh;
+  margin-top: -8vh;
   padding: 0 var(--page-pad);
 }
 
 .stays__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: space(5);
+}
+
+.stays__intro {
+  flex: 1 1 0;
 }
 
 .stays__heading {
@@ -27,9 +32,10 @@
 
 .stays__filters {
   display: flex;
+  flex-direction: column;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: space(2.5) space(6);
+  gap: space(2);
   margin: space(4.5) 0 space(5.5);
 }
 
@@ -43,7 +49,7 @@
 
 .stays__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(14px, 2.2vw, 30px);
 }
 
@@ -58,19 +64,19 @@
   text-align: center;
 }
 
-@include below-tablet {
-  .stays__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@include below-phone {
+@include from-tablet {
   .stays {
-    margin-top: -8vh;
+    margin-top: -17vh;
   }
 
   .stays__filters {
-    flex-direction: column;
-    gap: space(2);
+    flex-direction: row;
+    gap: space(2.5) space(6);
+  }
+}
+
+@include from-desktop {
+  .stays__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

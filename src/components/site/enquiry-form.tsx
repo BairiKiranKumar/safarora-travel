@@ -108,6 +108,7 @@ export function EnquiryForm({ prefillRef }: { prefillRef: React.RefObject<((dest
           errorMessage={errors.name}
           validationBehavior="aria"
           autoComplete="name"
+          inputClassName="-my-3 py-3"
         />
         <Input
           ref={destinationRef}
@@ -121,6 +122,7 @@ export function EnquiryForm({ prefillRef }: { prefillRef: React.RefObject<((dest
           isInvalid={!!errors.destination}
           errorMessage={errors.destination}
           validationBehavior="aria"
+          inputClassName="-my-3 py-3"
           hint={`For example ${brand.packages[0].place} or ${brand.packages[1].place}`}
         />
 

@@ -63,21 +63,23 @@
 .hero__title {
   position: absolute;
   z-index: 1;
-  left: 2.6vw;
-  top: calc(var(--nav-height) + 3.2vh);
+  left: max(6vw, var(--safe-inline));
+  top: calc(var(--nav-height) + 3.2svh);
+  max-width: 80vw;
   @include type(hero);
+  font-size: min(13.5vw, 80vw / (var(--longest, 7) * .7));
+  line-height: .95;
   text-transform: uppercase;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .hero__title--split {
-  left: 7vw;
-  top: calc(var(--nav-height) + 5vh);
-  @include type(hero-split);
+  top: calc(var(--nav-height) + 5svh);
 }
 
 .hero__title-line {
   display: flex;
+  flex-wrap: wrap;
   column-gap: .24em;
 }
 
@@ -145,7 +147,7 @@
 .hero__cloud {
   position: absolute;
   inset: 0;
-  background-image: var(--cloud);
+  background-image: var(--cloud-sm, var(--cloud));
   background-size: cover;
   background-position: 50% 100%;
   background-repeat: no-repeat;
@@ -213,6 +215,7 @@
 }
 
 .hero__connector {
+  display: none;
   position: absolute;
   height: 3px;
   border-radius: var(--radius-hair);
@@ -229,7 +232,7 @@
 
 .hero__caption {
   position: absolute;
-  display: flex;
+  display: none;
   gap: space(4.5);
   color: var(--color-white);
   transform: translateY(-50%);
@@ -332,8 +335,8 @@
   position: absolute;
   z-index: 20;
   left: 50%;
-  bottom: calc(20vh + 2px);
-  width: min(900px, 100% - 40px);
+  bottom: 16svh;
+  width: min(900px, 100% - 2 * max(20px, var(--safe-inline)));
   transform: translateX(-50%);
   transition: opacity 1s var(--out) .6s, transform 1s var(--out) .6s;
 
@@ -368,33 +371,41 @@
   }
 
   @include focus-ring(var(--shadow-pause));
+  @include hit-area;
 }
 
-@include below-phone {
-  .hero__title,
+@include from-tablet {
+  .hero__title {
+    left: max(2.6vw, var(--safe-inline));
+    max-width: none;
+    font-size: var(--text-site-hero);
+    line-height: var(--text-site-hero--line-height);
+    white-space: nowrap;
+  }
+
   .hero__title--split {
-    left: 6vw;
-    max-width: 80vw;
-    font-size: min(13.5vw, 80vw / (var(--longest, 7) * .7));
-    line-height: .95;
-    white-space: normal;
+    left: max(7vw, var(--safe-inline));
+    @include type(hero-split);
   }
 
   .hero__title-line {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
 
-  .hero__caption,
+  .hero__caption {
+    display: flex;
+  }
+
   .hero__connector {
-    display: none;
+    display: block;
   }
 
   .hero__search {
-    bottom: 16vh;
+    bottom: calc(20svh + 2px);
   }
 
   .hero__cloud {
-    background-image: var(--cloud-sm, var(--cloud));
+    background-image: var(--cloud);
   }
 }
 
