@@ -1,9 +1,22 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { RiChat3Line, RiCompass3Line, RiFlightTakeoffLine, RiMapPinLine, RiPlaneLine, RiRouteLine, RiUserSmileLine, RiWhatsappLine } from "@remixicon/react";
+import {
+  RiChat3Line,
+  RiCompass3Line,
+  RiFlightTakeoffLine,
+  RiMailLine,
+  RiMapPinLine,
+  RiPhoneLine,
+  RiPlaneLine,
+  RiRouteLine,
+  RiSparklingLine,
+  RiUserSmileLine,
+  RiWhatsappLine,
+} from "@remixicon/react";
 import { objectPosition } from "@/content/image-types";
 import { PillButton } from "./buttons";
+import { FooterArt } from "./footer-art";
 import { useSite } from "./site-context";
 
 const SERVICE_ICONS = [RiChat3Line, RiPlaneLine, RiUserSmileLine];
@@ -122,57 +135,102 @@ export function ReviewsSection() {
 export function Footer() {
   const { brand } = useSite();
   const { contact } = brand;
-  const disclaimer =
-    brand.kind === "demo"
-      ? "Concept website by Kiran. Safarora is not a real travel agency."
-      : `Concept prepared by Kiran for ${brand.name}. Not the official website.`;
+  const isDemo = brand.kind === "demo";
+  const tagline = isDemo ? "Curated cultural journeys & tourism planned from Hyderabad" : brand.tagline;
+  const disclaimer = isDemo
+    ? `${brand.name} — Celebrating the Art of Travel & Tourism. Exploring heritage, cultures, and landscapes from Hyderabad to the world.`
+    : `Concept prepared by Kiran for ${brand.name}. Not the official website.`;
   return (
     <footer id="contact" className="footer" aria-labelledby="footer-heading">
-      <div className="footer__top">
-        <div>
-          <p id="footer-heading" className="footer__brand">
-            {brand.name}
-          </p>
-          <p className="footer__tagline">{brand.tagline}</p>
-        </div>
-        <dl className="footer__contact">
-          {contact.address ? (
-            <div>
-              <dt>
-                <RiMapPinLine className="size-4" aria-hidden /> Office
-              </dt>
-              <dd>{contact.address}</dd>
-            </div>
-          ) : null}
-          {contact.phone ? (
-            <div>
-              <dt>Phone</dt>
-              <dd>{formatPhone(contact.phone)}</dd>
-            </div>
-          ) : null}
-          {contact.whatsapp ? (
-            <div>
-              <dt>WhatsApp</dt>
-              <dd>{formatPhone(contact.whatsapp)}</dd>
-            </div>
-          ) : null}
-          {contact.email ? (
-            <div>
-              <dt>Email</dt>
-              <dd>{contact.email}</dd>
-            </div>
-          ) : null}
-          {!contact.phone && !contact.whatsapp && !contact.email ? (
-            <div>
-              <dt>
-                <RiCompass3Line className="size-4" aria-hidden /> Enquiries
-              </dt>
-              <dd>Through the WhatsApp buttons on this page</dd>
-            </div>
-          ) : null}
-        </dl>
+      <div className="footer__visual w-full">
+        <FooterArt />
       </div>
-      <p className="footer__disclaimer">{disclaimer}</p>
+      <div className="footer__body">
+        <div className="footer__top">
+          <div className="footer__identity">
+            <div className="footer__brand-row">
+              <p id="footer-heading" className="footer__brand">
+                {brand.name}
+              </p>
+              {isDemo ? <span className="footer__brand-sub">The Art of Travel</span> : null}
+            </div>
+            <p className="footer__tagline">{tagline}</p>
+          </div>
+          <dl className={isDemo ? "footer__contact footer__contact--demo" : "footer__contact"}>
+            {isDemo ? (
+              <>
+                <div>
+                  <dt>
+                    <RiMapPinLine className="size-3.5 shrink-0" aria-hidden /> Office
+                  </dt>
+                  <dd>Hyderabad, Telangana, India</dd>
+                </div>
+                <div>
+                  <dt>
+                    <RiCompass3Line className="size-3.5 shrink-0" aria-hidden /> Tourism &amp; Enquiries
+                  </dt>
+                  <dd>
+                    <a href="mailto:explore@safarora.com" className="footer__email footer__link">
+                      explore@safarora.com
+                    </a>{" "}
+                    · Art, Heritage &amp; Bespoke Expeditions
+                  </dd>
+                </div>
+                <div>
+                  <dt>
+                    <RiSparklingLine className="size-3.5 shrink-0" aria-hidden /> Travel Artistry
+                  </dt>
+                  <dd>Discovering the world through culture, history &amp; wonder</dd>
+                </div>
+              </>
+            ) : (
+              <>
+                {contact.address ? (
+                  <div>
+                    <dt>
+                      <RiMapPinLine className="size-4 shrink-0" aria-hidden /> Office
+                    </dt>
+                    <dd>{contact.address}</dd>
+                  </div>
+                ) : null}
+                {contact.phone ? (
+                  <div>
+                    <dt>
+                      <RiPhoneLine className="size-4 shrink-0" aria-hidden /> Phone
+                    </dt>
+                    <dd>{formatPhone(contact.phone)}</dd>
+                  </div>
+                ) : null}
+                {contact.whatsapp ? (
+                  <div>
+                    <dt>
+                      <RiWhatsappLine className="size-4 shrink-0" aria-hidden /> WhatsApp
+                    </dt>
+                    <dd>{formatPhone(contact.whatsapp)}</dd>
+                  </div>
+                ) : null}
+                {contact.email ? (
+                  <div>
+                    <dt>
+                      <RiMailLine className="size-4 shrink-0" aria-hidden /> Email
+                    </dt>
+                    <dd className="footer__email">{contact.email}</dd>
+                  </div>
+                ) : null}
+                {!contact.phone && !contact.whatsapp && !contact.email ? (
+                  <div>
+                    <dt>
+                      <RiCompass3Line className="size-4 shrink-0" aria-hidden /> Enquiries
+                    </dt>
+                    <dd>Through the WhatsApp buttons on this page</dd>
+                  </div>
+                ) : null}
+              </>
+            )}
+          </dl>
+        </div>
+        <p className="footer__disclaimer">{disclaimer}</p>
+      </div>
     </footer>
   );
 }

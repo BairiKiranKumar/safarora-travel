@@ -34,11 +34,6 @@
   border-radius: var(--radius-popover);
   background: fade(white, .62);
   box-shadow: var(--shadow-review);
-
-  &:nth-child(2),
-  &:nth-child(2)[data-revealed="true"] {
-    transform: none;
-  }
 }
 
 .review__label {
@@ -64,10 +59,5 @@
 @include from-desktop {
   .reviews__list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .review:nth-child(2),
-  .review:nth-child(2)[data-revealed="true"] {
-    transform: translateY(28px);
   }
 }
